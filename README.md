@@ -165,7 +165,7 @@ runtime/                   node.exe + Python נייד עם faster-whisper (נב�
 2. `runtime/node.exe` — מעתיקים את node.exe (גרסה 20 ומעלה).
 3. `runtime/python` — מריצים עם Python 3.12 שמותקן בו faster-whisper:
    `python installer/make_runtime.py runtime/python`
-4. `powershell -ExecutionPolicy Bypass -File installer/build.ps1` ← נוצר `EnglishMaster-Setup.exe` בתיקייה שמעל.
+4. `powershell -ExecutionPolicy Bypass -File installer/build.ps1` ← נוצר `EnglishMaster-Setup.exe` בתיקיית התוכנה (לא נכנס לגיט).
 
 הבנייה משתמשת ב-IExpress שמובנה ב-Windows; ההתקנה עצמה היא `installer/install.ps1`.
 

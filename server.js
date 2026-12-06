@@ -160,7 +160,7 @@ function handle(req, res) {
   const file = path.join(ROOT, path.normalize(p).replace(/^[\\/]+/, ''));
   const rel = file.slice(ROOT.length).replace(/\\/g, '/').toLowerCase();
   // לא מגישים: מפתחות ונתונים פרטיים, את הפייתון/Node הניידים, וקבצי בנייה
-  if (!file.startsWith(ROOT) || /^\/(config\.json|profile\.txt|runtime\/|installer\/|backup\/|\.git)/.test(rel)) {
+  if (!file.startsWith(ROOT) || /^\/(config\.json|profile\.txt|englishmaster-setup\.exe|runtime\/|installer\/|backup\/|\.git)/.test(rel)) {
     res.writeHead(403); res.end('forbidden'); return;
   }
   fs.readFile(file, (err, buf) => {
