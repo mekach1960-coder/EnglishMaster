@@ -1,0 +1,5 @@
+# UTF-16 launcher: never touch its bytes or line endings
+*.vbs binary
+backup/launcher.txt binary
+*.cmd text eol=crlf
+*.ps1 text eol=crlf

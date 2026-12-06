@@ -1,0 +1,151 @@
+=== c001 | 1 | city | Meeting a New Neighbor | שכנה חדשה ברחוב | שכן חדש
+@ Tom m | Lisa f
+A: Hi! Are you the new neighbor? || היי! את השכנה החדשה? || Hi; Are~האם (את) — be~be; you~את~pron; the; new~חדשה~adj; neighbor~שכנה~n
+B: Yes, I am. My name is Lisa. || כן, זו אני. קוראים לי ליסה. || Yes; I; am; My; name~שם~n; is; Lisa~ליסה~name
+A: Nice to meet you, Lisa. I'm Tom. I live in number five. || נעים להכיר, ליסה. אני תום. אני גר בבית מספר חמש. || Nice to meet you~נעים להכיר~phr; Lisa~ליסה~name; I'm; Tom~תום~name; I; live~גר~v; in; number~מספר~n; five~חמש~num
+B: Nice to meet you too. Is this a good street? || גם לי נעים. זה רחוב טוב? || Nice to meet you~נעים להכיר~phr; too~גם~adv; Is~האם (זה)~be; this; a; good~טוב~adj; street~רחוב~n
+A: Yes, it is very nice. It is quiet at night. || כן, הוא מאוד נחמד. שקט פה בלילה. || Yes; it~הוא (הרחוב)~pron; is; very; nice~נחמד~adj; It~(זה — באנגלית חייבים נושא)~pron; is; quiet~שקט~adj; at; night~לילה~n
+B: That is great. I work early in the morning. || מעולה. אני עובדת מוקדם בבוקר. || That~זה~pron; is; great~מעולה~adj; I; work~עובדת~v; early~מוקדם~adv; in the morning~בבוקר~phr
+A: What do you do? || במה את עובדת? || What; do~(פועל עזר לשאלה)~aux; you; do~עושה~v
+B: I am a nurse. I work in a big hospital. || אני אחות. אני עובדת בבית חולים גדול. || I; am; a; nurse~אחות (מקצוע)~n; I; work~עובדת~v; in; a; big~גדול~adj; hospital~בית חולים~n
+A: Oh, nice. My sister is a nurse too. || אה, יפה. גם אחותי אחות. || Oh; nice~יפה / נחמד~adj; My; sister~אחות (במשפחה)~n; is; a; nurse~אחות (מקצוע)~n; too~גם~adv
+B: Really? Where does she work? || באמת? איפה היא עובדת? || Really; Where; does~(פועל עזר לשאלה, she)~aux; she; work~עובדת~v
+A: She works in a small clinic in the city. || היא עובדת במרפאה קטנה בעיר. || She; works~עובדת (s בגוף שלישי)~v; in; a; small~קטנה~adj; clinic~מרפאה~n; in; the; city~עיר~n
+B: And you? What is your job? || ואתה? מה העבודה שלך? || And; you~אתה~pron; What; is; your; job~עבודה~n
+A: I am a teacher. I teach math at a school near here. || אני מורה. אני מלמד מתמטיקה בבית ספר קרוב לכאן. || I; am; a; teacher~מורה~n; I; teach~מלמד~v; math~מתמטיקה~n; at; a; school~בית ספר~n; near here~קרוב לכאן~phr
+B: Math! I am not good at math. || מתמטיקה! אני לא טובה במתמטיקה. || Math~מתמטיקה~n; I; am; not; good at~טובה ב-~phr; math~מתמטיקה~n
+A: Ha ha, a lot of people say that. || חה חה, הרבה אנשים אומרים את זה. || Ha ha~חה חה~int; a lot of~הרבה~phr; people~אנשים~n; say~אומרים~v; that~את זה~pron
+B: Do you know a good supermarket near here? || אתה מכיר סופרמרקט טוב קרוב לכאן? || Do~(פועל עזר לשאלה)~aux; you; know~מכיר~v; a; good~טוב~adj; supermarket~סופרמרקט~n; near here~קרוב לכאן~phr
+A: Yes. There is a supermarket on Park Street. It is open every day. || כן. יש סופרמרקט ברחוב פארק. הוא פתוח כל יום. || Yes; There is~יש~phr; a; supermarket~סופרמרקט~n; on; Park Street~רחוב פארק~name; It~הוא~pron; is; open~פתוח~adj; every day~כל יום~phr
+B: Is it far? || זה רחוק? || Is~האם (זה)~be; it~זה~pron; far~רחוק~adj
+A: No, it is not far. You can walk there in ten minutes. || לא, זה לא רחוק. אפשר ללכת לשם ברגל בעשר דקות. || No~לא~int; it~זה~pron; is; not; far~רחוק~adj; You~את (כאן: "אפשר")~pron; can~יכולה~aux; walk~ללכת ברגל~v; there~לשם~adv; in; ten~עשר~num; minutes~דקות~n
+B: Great. And is there a park for my dog? || מעולה. ויש פארק בשביל הכלב שלי? || Great~מעולה~adj; And; is there~האם יש~phr; a; park~פארק~n; for; my; dog~כלב~n
+A: You have a dog? What is his name? || יש לך כלב? איך קוראים לו? || You; have~יש לך (have)~v; a; dog~כלב~n; What; is; his; name~שם~n
+B: His name is Max. He is small and very friendly. || קוראים לו מקס. הוא קטן ומאוד ידידותי. || His; name~שם~n; is; Max~מקס~name; He; is; small~קטן~adj; and; very; friendly~ידידותי~adj
+A: I love dogs! The big park is behind the school. || אני אוהב כלבים! הפארק הגדול נמצא מאחורי בית הספר. || I; love~אוהב~v; dogs~כלבים~n; The; big~גדול~adj; park~פארק~n; is~נמצא (be)~be; behind~מאחורי~prep; the; school~בית ספר~n
+B: Thank you, Tom. You are very kind. || תודה, תום. אתה מאוד נחמד. || Thank you~תודה~phr; Tom~תום~name; You; are; very; kind~נחמד / אדיב~adj
+A: No problem. Do you need help with your boxes? || אין בעיה. את צריכה עזרה עם הקרטונים? || No problem~אין בעיה~phr; Do~(פועל עזר לשאלה)~aux; you; need~צריכה~v; help~עזרה~n; with; your; boxes~קרטונים / קופסאות~n
+B: Oh, yes, please. There are a lot of boxes in my car. || אה, כן, בבקשה. יש הרבה קרטונים באוטו שלי. || Oh; yes; please; There are~יש (ברבים)~phr; a lot of~הרבה~phr; boxes~קרטונים~n; in; my; car~מכונית~n
+A: Okay, let me help you. Then we can drink coffee. || בסדר, תני לי לעזור לך. אחר כך נוכל לשתות קפה. || Okay; let me~תני לי~phr; help~לעזור~v; you~לך~pron; Then~אחר כך~adv; we; can~יכולים~aux; drink~לשתות~v; coffee~קפה~n
+B: That is a great idea. I have very good coffee! || זה רעיון מעולה. יש לי קפה ממש טוב! || That~זה~pron; is; a; great~מעולה~adj; idea~רעיון~n; I; have~יש לי (have)~v; very; good~טוב~adj; coffee~קפה~n
+
+=== c002 | 1 | food | At the Café | בבית הקפה | בבית קפה
+@ Anna f | Ben m
+A: Good morning! What can I get you? || בוקר טוב! מה להביא לך? || Good morning~בוקר טוב~phr; What; can~יכולה~aux; I; get~להביא~v; you~לך~pron
+B: Good morning. Can I have a coffee, please? || בוקר טוב. אפשר לקבל קפה, בבקשה? || Good morning~בוקר טוב~phr; Can~אפשר / יכול~aux; I; have~לקבל~v; a; coffee~קפה~n; please
+A: Sure. Small, medium or large? || בטח. קטן, בינוני או גדול? || Sure~בטח~int; Small~קטן~adj; medium~בינוני~adj; or; large~גדול~adj
+B: Large, please. I am very tired today. || גדול, בבקשה. אני מאוד עייף היום. || Large~גדול~adj; please; I; am; very; tired~עייף~adj; today
+A: Ha ha, I understand. Do you want milk? || חה חה, אני מבינה. אתה רוצה חלב? || Ha ha~חה חה~int; I; understand~מבינה~v; Do~(פועל עזר לשאלה)~aux; you; want~רוצה~v; milk~חלב~n
+B: Yes, a little milk. No sugar. || כן, קצת חלב. בלי סוכר. || Yes; a little~קצת~phr; milk~חלב~n; No~בלי~det; sugar~סוכר~n
+A: Okay. Anything to eat? We have fresh cakes. || בסדר. משהו לאכול? יש לנו עוגות טריות. || Okay; Anything~משהו~pron; to eat~לאכול~v; We; have~יש לנו (have)~v; fresh~טריות~adj; cakes~עוגות~n
+B: What cakes do you have? || אילו עוגות יש לכם? || What~אילו / מה~q; cakes~עוגות~n; do~(פועל עזר לשאלה)~aux; you~אתם~pron; have~יש לכם (have)~v
+A: We have chocolate cake, apple cake and cheese cake. || יש לנו עוגת שוקולד, עוגת תפוחים ועוגת גבינה. || We; have~יש לנו (have)~v; chocolate cake~עוגת שוקולד~n; apple cake~עוגת תפוחים~n; and; cheese cake~עוגת גבינה~n
+B: Hmm. The chocolate cake looks good. || הממ. עוגת השוקולד נראית טובה. || Hmm~הממ~int; The; chocolate cake~עוגת שוקולד~n; looks~נראית~v; good~טובה~adj
+A: It is very good. It is my favorite. || היא מאוד טובה. היא האהובה עליי. || It~היא (העוגה)~pron; is; very; good~טובה~adj; It~היא~pron; is; my; favorite~האהובה (שלי)~adj
+B: Okay, one piece of chocolate cake, please. || בסדר, חתיכה אחת של עוגת שוקולד, בבקשה. || Okay; one~אחת~num; piece~חתיכה~n; of; chocolate cake~עוגת שוקולד~n; please
+A: Is it for here or to go? || זה לשבת כאן או לקחת? || Is~האם (זה)~be; it~זה~pron; for here~לשבת כאן~phr; or; to go~לקחת (טייק אוויי)~phr
+B: For here. I have time this morning. || כאן. יש לי זמן הבוקר. || For here~כאן (לשבת)~phr; I; have~יש לי (have)~v; time~זמן~n; this morning~הבוקר~phr
+A: Great. You can sit by the window. It is sunny there. || מעולה. אתה יכול לשבת ליד החלון. יש שם שמש. || Great~מעולה~adj; You; can~יכול~aux; sit~לשבת~v; by~ליד~prep; the; window~חלון~n; It~(זה)~pron; is; sunny~שמשי~adj; there~שם~adv
+B: Thank you. How much is it? || תודה. כמה זה עולה? || Thank you~תודה~phr; How much~כמה (מחיר)~q; is; it~זה~pron
+A: The coffee is four dollars and the cake is five. So that is nine dollars. || הקפה ארבעה דולר והעוגה חמישה. אז זה תשעה דולר. || The; coffee~קפה~n; is; four~ארבע~num; dollars~דולרים~n; and; the; cake~עוגה~n; is; five~חמש~num; So~אז~conj; that~זה~pron; is; nine~תשע~num; dollars~דולרים~n
+B: Can I pay with a card? || אפשר לשלם בכרטיס? || Can~אפשר / יכול~aux; I; pay~לשלם~v; with~ב- (באמצעות)~prep; a; card~כרטיס (אשראי)~n
+A: Yes, of course. Here you go. || כן, ברור. בבקשה. || Yes; of course~ברור / כמובן~phr; Here you go~הנה, בבקשה~phr
+B: Thanks. Is the coffee ready? || תודה. הקפה מוכן? || Thanks; Is~האם (be)~be; the; coffee~קפה~n; ready~מוכן~adj
+A: Not yet. One minute, please. I need to make it. || עוד לא. דקה אחת, בבקשה. אני צריכה להכין אותו. || Not yet~עוד לא~phr; One~אחת~num; minute~דקה~n; please; I; need to~צריכה~v; make~להכין~v; it~אותו~pron
+B: No problem. Do you work here every day? || אין בעיה. את עובדת כאן כל יום? || No problem~אין בעיה~phr; Do~(פועל עזר לשאלה)~aux; you; work~עובדת~v; here~כאן~adv; every day~כל יום~phr
+A: No, only on Monday, Wednesday and Friday. I study on the other days. || לא, רק בימי שני, רביעי ושישי. בשאר הימים אני לומדת. || No~לא~int; only~רק~adv; on; Monday~יום שני~n; Wednesday~יום רביעי~n; and; Friday~יום שישי~n; I; study~לומדת~v; on; the; other~האחרים~adj; days~ימים~n
+B: What do you study? || מה את לומדת? || What; do~(פועל עזר לשאלה)~aux; you; study~לומדת~v
+A: I study art. I like to paint. || אני לומדת אמנות. אני אוהבת לצייר. || I; study~לומדת~v; art~אמנות~n; I; like~אוהבת~v; to paint~לצייר~v
+B: That is cool. Oh, my coffee is here! || זה מגניב. אה, הקפה שלי הגיע! || That~זה~pron; is; cool~מגניב~adj; Oh; my; coffee~קפה~n; is here~הגיע (נמצא כאן)~phr
+A: Here you are. One large coffee and one piece of chocolate cake. Enjoy! || בבקשה. קפה גדול אחד וחתיכה אחת של עוגת שוקולד. בתיאבון! || Here you are~בבקשה (הנה)~phr; One~אחד~num; large~גדול~adj; coffee~קפה~n; and; one~אחת~num; piece~חתיכה~n; of; chocolate cake~עוגת שוקולד~n; Enjoy~בתיאבון / תהנה~v
+B: Thank you very much. Have a nice day! || תודה רבה. יום נעים! || Thank you very much~תודה רבה~phr; Have a nice day~שיהיה יום נעים~phr
+
+=== c003 | 1 | family | My Family Photo | התמונה המשפחתית שלי | משפחה
+@ Maya f | Dan m
+A: Dan, look at this photo. This is my family. || דן, תסתכל על התמונה הזאת. זאת המשפחה שלי. || Dan~דן~name; look at~תסתכל על~phr; this; photo~תמונה~n; This~זאת~pron; is; my; family~משפחה~n
+B: Oh, nice! Who is the tall man? || אה, יפה! מי האיש הגבוה? || Oh; nice~יפה~adj; Who; is; the; tall~גבוה~adj; man~איש / גבר~n
+A: That is my father. His name is David. || זה אבא שלי. קוראים לו דויד. || That~זה~pron; is; my; father~אבא~n; His; name~שם~n; is; David~דויד~name
+B: He looks happy. What does he do? || הוא נראה שמח. במה הוא עובד? || He; looks~נראה~v; happy~שמח~adj; What; does~(פועל עזר לשאלה, he)~aux; he; do~עושה~v
+A: He is a bus driver. He drives every day from seven to four. || הוא נהג אוטובוס. הוא נוהג כל יום משבע עד ארבע. || He; is; a; bus driver~נהג אוטובוס~n; He; drives~נוהג (s בגוף שלישי)~v; every day~כל יום~phr; from; seven~שבע~num; to~עד~prep; four~ארבע~num
+B: Wow, that is a long day. And who is this woman? || וואו, זה יום ארוך. ומי האישה הזאת? || Wow; that~זה~pron; is; a; long~ארוך~adj; day~יום~n; And; who; is; this; woman~אישה~n
+A: That is my mother. She is a cook in a restaurant. || זאת אמא שלי. היא טבחית במסעדה. || That~זאת~pron; is; my; mother~אמא~n; She; is; a; cook~טבחית~n; in; a; restaurant~מסעדה~n
+B: So she cooks very well! || אז היא מבשלת ממש טוב! || So~אז~conj; she; cooks~מבשלת~v; very; well~טוב (באופן טוב)~adv
+A: Yes, her food is amazing. On Friday she makes a big dinner for all of us. || כן, האוכל שלה מדהים. ביום שישי היא מכינה ארוחת ערב גדולה לכולנו. || Yes; her~שלה~det; food~אוכל~n; is; amazing~מדהים~adj; On; Friday~יום שישי~n; she; makes~מכינה~v; a; big~גדולה~adj; dinner~ארוחת ערב~n; for; all of us~כולנו~phr
+B: And the two children? Are they your brother and sister? || ושני הילדים? הם אח ואחות שלך? || And; the; two~שני~num; children~ילדים~n; Are~האם (הם) — be~be; they; your; brother~אח~n; and; sister~אחות~n
+A: Yes. The boy is Yoni. He is twelve. The girl is Shira. She is eight. || כן. הילד הוא יוני. הוא בן שתים-עשרה. הילדה היא שירה. היא בת שמונה. || Yes; The; boy~ילד~n; is; Yoni~יוני~name; He; is~(בן — גיל עם be)~be; twelve~שתים-עשרה~num; The; girl~ילדה~n; is; Shira~שירה~name; She; is~(בת — גיל עם be)~be; eight~שמונה~num
+B: They are cute. Do you play with them? || הם חמודים. את משחקת איתם? || They; are; cute~חמודים~adj; Do~(פועל עזר לשאלה)~aux; you; play~משחקת~v; with; them~איתם~pron
+A: Yes, we play games on the weekend. Yoni loves football. || כן, אנחנו משחקים משחקים בסוף השבוע. יוני אוהב כדורגל. || Yes; we; play~משחקים~v; games~משחקים (שם עצם)~n; on the weekend~בסוף השבוע~phr; Yoni~יוני~name; loves~אוהב~v; football~כדורגל~n
+B: And the old woman with the dog? || והאישה המבוגרת עם הכלב? || And; the; old~מבוגרת / זקנה~adj; woman~אישה~n; with; the; dog~כלב~n
+A: That is my grandmother. She lives with us. The dog is her dog. || זאת סבתא שלי. היא גרה איתנו. הכלב הוא הכלב שלה. || That~זאת~pron; is; my; grandmother~סבתא~n; She; lives~גרה~v; with; us~איתנו~pron; The; dog~כלב~n; is; her~שלה~det; dog~כלב~n
+B: Your family is big! || המשפחה שלך גדולה! || Your; family~משפחה~n; is; big~גדולה~adj
+A: Yes, there are six people in my house. And one dog. || כן, יש שישה אנשים בבית שלי. וכלב אחד. || Yes; there are~יש (ברבים)~phr; six~שישה~num; people~אנשים~n; in; my; house~בית~n; And; one~אחד~num; dog~כלב~n
+B: My family is small. I have only one sister. || המשפחה שלי קטנה. יש לי רק אחות אחת. || My; family~משפחה~n; is; small~קטנה~adj; I; have~יש לי (have)~v; only~רק~adv; one~אחת~num; sister~אחות~n
+A: Is she older or younger? || היא גדולה ממך או קטנה ממך? || Is~האם (היא)~be; she; older~מבוגרת יותר~adj; or; younger~צעירה יותר~adj
+B: She is older. She is twenty-five. She lives in London. || היא גדולה ממני. היא בת עשרים וחמש. היא גרה בלונדון. || She; is; older~גדולה יותר~adj; She; is~(בת — גיל)~be; twenty-five~עשרים וחמש~num; She; lives~גרה~v; in; London~לונדון~name
+A: London! Do you visit her? || לונדון! אתה מבקר אותה? || London~לונדון~name; Do~(פועל עזר לשאלה)~aux; you; visit~מבקר~v; her~אותה~pron
+B: Yes, every summer. It is a beautiful city, but it rains a lot. || כן, כל קיץ. זאת עיר יפה, אבל יורד שם הרבה גשם. || Yes; every~כל~det; summer~קיץ~n; It~זאת~pron; is; a; beautiful~יפה~adj; city~עיר~n; but; it~(זה — נושא חובה)~pron; rains~יורד גשם~v; a lot~הרבה~adv
+A: Ha ha. Do you have a photo of your sister? || חה חה. יש לך תמונה של אחותך? || Ha ha~חה חה~int; Do~(פועל עזר לשאלה)~aux; you; have~יש לך (have)~v; a; photo~תמונה~n; of; your; sister~אחות~n
+B: Yes, on my phone. Look, this is Ruth. || כן, בטלפון שלי. תסתכלי, זאת רות. || Yes; on; my; phone~טלפון~n; Look~תסתכלי~v; this~זאת~pron; is; Ruth~רות~name
+A: She looks like you! You have the same eyes. || היא דומה לך! יש לכם אותן עיניים. || She; looks like~דומה ל-~phr; you~לך~pron; You; have~יש לכם (have)~v; the same~אותן / אותו הדבר~phr; eyes~עיניים~n
+B: Everybody says that! || כולם אומרים את זה! || Everybody~כולם~pron; says~אומר (s בגוף שלישי)~v; that~את זה~pron
+
+=== c004 | 1 | daily | My Day | היום שלי | שגרה יומית
+@ Sam m | Noa f
+A: Noa, what time do you get up in the morning? || נועה, באיזו שעה את קמה בבוקר? || Noa~נועה~name; what time~באיזו שעה~phr; do~(פועל עזר לשאלה)~aux; you; get up~קמה~v; in the morning~בבוקר~phr
+B: I get up at six thirty. || אני קמה בשש וחצי. || I; get up~קמה~v; at; six thirty~שש וחצי~num
+A: Six thirty! That is very early. || שש וחצי! זה מאוד מוקדם. || Six thirty~שש וחצי~num; That~זה~pron; is; very; early~מוקדם~adj
+B: Yes, but I like the morning. It is quiet. || כן, אבל אני אוהבת את הבוקר. שקט אז. || Yes; but; I; like~אוהבת~v; the; morning~בוקר~n; It~(זה)~pron; is; quiet~שקט~adj
+A: What do you do first? || מה את עושה קודם? || What; do~(פועל עזר לשאלה)~aux; you; do~עושה~v; first~קודם / ראשון~adv
+B: First I drink water. Then I take a shower and I eat breakfast. || קודם אני שותה מים. אחר כך אני מתקלחת ואוכלת ארוחת בוקר. || First~קודם~adv; I; drink~שותה~v; water~מים~n; Then~אחר כך~adv; I; take a shower~מתקלחת~phr; and; I; eat~אוכלת~v; breakfast~ארוחת בוקר~n
+A: What do you eat for breakfast? || מה את אוכלת לארוחת בוקר? || What; do~(פועל עזר לשאלה)~aux; you; eat~אוכלת~v; for; breakfast~ארוחת בוקר~n
+B: I usually eat bread with cheese and a salad. And I drink tea. || בדרך כלל אני אוכלת לחם עם גבינה וסלט. ואני שותה תה. || I; usually~בדרך כלל~adv; eat~אוכלת~v; bread~לחם~n; with; cheese~גבינה~n; and; a; salad~סלט~n; And; I; drink~שותה~v; tea~תה~n
+A: I never eat breakfast. I only drink coffee. || אני אף פעם לא אוכל ארוחת בוקר. אני רק שותה קפה. || I; never~אף פעם לא~adv; eat~אוכל~v; breakfast~ארוחת בוקר~n; I; only~רק~adv; drink~שותה~v; coffee~קפה~n
+B: Only coffee? Are you not hungry? || רק קפה? אתה לא רעב? || Only~רק~adv; coffee~קפה~n; Are~האם (אתה) — be~be; you; not; hungry~רעב~adj
+A: Yes, I am very hungry at ten o'clock! || כן, אני מאוד רעב בעשר! || Yes; I; am; very; hungry~רעב~adj; at; ten o'clock~השעה עשר~phr
+B: Ha ha. What time do you start work? || חה חה. באיזו שעה אתה מתחיל לעבוד? || Ha ha~חה חה~int; What time~באיזו שעה~phr; do~(פועל עזר לשאלה)~aux; you; start~מתחיל~v; work~עבודה (לעבוד)~n
+A: I start at eight. I go to work by bus. || אני מתחיל בשמונה. אני נוסע לעבודה באוטובוס. || I; start~מתחיל~v; at; eight~שמונה~num; I; go~נוסע / הולך~v; to work~לעבודה~phr; by bus~באוטובוס~phr
+B: I go by bike. My office is not far. || אני נוסעת באופניים. המשרד שלי לא רחוק. || I; go~נוסעת~v; by bike~באופניים~phr; My; office~משרד~n; is; not; far~רחוק~adj
+A: That is good. You get exercise every day. || זה טוב. את עושה ספורט כל יום. || That~זה~pron; is; good~טוב~adj; You; get~מקבלת / עושה~v; exercise~פעילות גופנית~n; every day~כל יום~phr
+B: Yes. And when do you finish work? || כן. ומתי אתה מסיים לעבוד? || Yes; And; when~מתי~q; do~(פועל עזר לשאלה)~aux; you; finish~מסיים~v; work~עבודה~n
+A: At five. Then I go home and cook dinner. || בחמש. אחר כך אני הולך הביתה ומבשל ארוחת ערב. || At; five~חמש~num; Then~אחר כך~adv; I; go~הולך~v; home~הביתה~adv; and; cook~מבשל~v; dinner~ארוחת ערב~n
+B: You cook? What do you make? || אתה מבשל? מה אתה מכין? || You; cook~מבשל~v; What; do~(פועל עזר לשאלה)~aux; you; make~מכין~v
+A: Simple things. Pasta, rice, eggs. Sometimes I make soup. || דברים פשוטים. פסטה, אורז, ביצים. לפעמים אני מכין מרק. || Simple~פשוטים~adj; things~דברים~n; Pasta~פסטה~n; rice~אורז~n; eggs~ביצים~n; Sometimes~לפעמים~adv; I; make~מכין~v; soup~מרק~n
+B: That is nice. And in the evening? || זה נחמד. ובערב? || That~זה~pron; is; nice~נחמד~adj; And; in the evening~בערב~phr
+A: In the evening I watch TV or I read. I go to bed at eleven. || בערב אני רואה טלוויזיה או קורא. אני הולך לישון באחת-עשרה. || In the evening~בערב~phr; I; watch~רואה / צופה~v; TV~טלוויזיה~n; or; I; read~קורא~v; I; go to bed~הולך לישון~phr; at; eleven~אחת-עשרה~num
+B: Eleven is late for me. I go to bed at ten. || אחת-עשרה זה מאוחר בשבילי. אני הולכת לישון בעשר. || Eleven~אחת-עשרה~num; is; late~מאוחר~adj; for; me~בשבילי~pron; I; go to bed~הולכת לישון~phr; at; ten~עשר~num
+A: Because you get up at six thirty! || כי את קמה בשש וחצי! || Because; you; get up~קמה~v; at; six thirty~שש וחצי~num
+B: Right! Maybe you can try it. Get up early one day. || נכון! אולי תנסה את זה. תקום מוקדם יום אחד. || Right~נכון~int; Maybe~אולי~adv; you; can~יכול~aux; try~לנסות~v; it~את זה~pron; Get up~קום~v; early~מוקדם~adv; one~אחד~num; day~יום~n
+A: Okay, I can try on Sunday. But I need my coffee! || בסדר, אני יכול לנסות ביום ראשון. אבל אני צריך את הקפה שלי! || Okay; I; can~יכול~aux; try~לנסות~v; on; Sunday~יום ראשון~n; But; I; need~צריך~v; my; coffee~קפה~n
+B: Ha ha. Coffee and breakfast, please. || חה חה. קפה וגם ארוחת בוקר, בבקשה. || Ha ha~חה חה~int; Coffee~קפה~n; and; breakfast~ארוחת בוקר~n; please
+
+=== c005 | 1 | shopping | New Shoes | נעליים חדשות | קניות
+@ Emma f | Leo m
+A: Hello! Can I help you? || שלום! אפשר לעזור לך? || Hello; Can~אפשר / יכולה~aux; I; help~לעזור~v; you~לך~pron
+B: Yes, please. I want new shoes for running. || כן, בבקשה. אני רוצה נעליים חדשות לריצה. || Yes; please; I; want~רוצה~v; new~חדשות~adj; shoes~נעליים~n; for; running~ריצה~n
+A: Okay. Do you run a lot? || בסדר. אתה רץ הרבה? || Okay; Do~(פועל עזר לשאלה)~aux; you; run~רץ~v; a lot~הרבה~adv
+B: Yes, I run three times a week in the park. || כן, אני רץ שלוש פעמים בשבוע בפארק. || Yes; I; run~רץ~v; three~שלוש~num; times~פעמים~n; a week~בשבוע~phr; in; the; park~פארק~n
+A: Great. What size are you? || מעולה. איזו מידה אתה? || Great~מעולה~adj; What size~איזו מידה~phr; are; you
+B: I am size forty-three. || אני מידה ארבעים ושלוש. || I; am; size~מידה~n; forty-three~ארבעים ושלוש~num
+A: Okay. Look at these. They are very light and comfortable. || בסדר. תסתכל על אלה. הן מאוד קלות ונוחות. || Okay; Look at~תסתכל על~phr; these~אלה~pron; They~הן~pron; are; very; light~קלות~adj; and; comfortable~נוחות~adj
+B: They look nice. Do you have them in black? || הן נראות יפה. יש לך אותן בשחור? || They; look~נראות~v; nice~יפות~adj; Do~(פועל עזר לשאלה)~aux; you; have~יש לך (have)~v; them~אותן~pron; in; black~שחור~n
+A: Yes, we have black, white and blue. || כן, יש לנו שחור, לבן וכחול. || Yes; we; have~יש לנו (have)~v; black~שחור~n; white~לבן~n; and; blue~כחול~n
+B: Black, please. Can I try them on? || שחור, בבקשה. אפשר למדוד אותן? || Black~שחור~n; please; Can~אפשר / יכול~aux; I; try them on~למדוד אותן~phr
+A: Of course. Please sit here. One minute. || כמובן. שב כאן בבקשה. רגע אחד. || Of course~כמובן~phr; Please; sit~שב~v; here~כאן~adv; One~אחת~num; minute~דקה (רגע)~n
+B: Thank you. || תודה. || Thank you~תודה~phr
+A: Here you are. Size forty-three in black. || הנה. מידה ארבעים ושלוש בשחור. || Here you are~הנה (בבקשה)~phr; Size~מידה~n; forty-three~ארבעים ושלוש~num; in; black~שחור~n
+B: Hmm. They are a little small. || הממ. הן קצת קטנות. || Hmm~הממ~int; They; are; a little~קצת~phr; small~קטנות~adj
+A: No problem. I can bring size forty-four. || אין בעיה. אני יכולה להביא מידה ארבעים וארבע. || No problem~אין בעיה~phr; I; can~יכולה~aux; bring~להביא~v; size~מידה~n; forty-four~ארבעים וארבע~num
+B: Yes, please. || כן, בבקשה. || Yes; please
+A: How are these? || איך אלה? || How; are; these~אלה~pron
+B: These are good. They are perfect! I can walk very well in them. || אלה טובות. הן מושלמות! אני יכול ללכת בהן ממש טוב. || These~אלה~pron; are; good~טובות~adj; They; are; perfect~מושלמות~adj; I; can~יכול~aux; walk~ללכת~v; very; well~טוב~adv; in; them~בהן~pron
+A: Great! Do you want socks too? We have running socks. || מעולה! אתה רוצה גם גרביים? יש לנו גרבי ריצה. || Great~מעולה~adj; Do~(פועל עזר לשאלה)~aux; you; want~רוצה~v; socks~גרביים~n; too~גם~adv; We; have~יש לנו (have)~v; running socks~גרבי ריצה~n
+B: How much are the shoes? || כמה עולות הנעליים? || How much~כמה (מחיר)~q; are; the; shoes~נעליים~n
+A: The shoes are eighty dollars. The socks are ten dollars. || הנעליים עולות שמונים דולר. הגרביים עולים עשרה דולר. || The; shoes~נעליים~n; are~(עולות)~be; eighty~שמונים~num; dollars~דולרים~n; The; socks~גרביים~n; are~(עולים)~be; ten~עשר~num; dollars~דולרים~n
+B: Eighty dollars is a lot. Is there a sale today? || שמונים דולר זה הרבה. יש היום מבצע? || Eighty~שמונים~num; dollars~דולרים~n; is; a lot~הרבה~adv; Is there~האם יש~phr; a; sale~מבצע / הנחה~n; today
+A: Yes! Today all shoes are twenty percent off. || כן! היום יש עשרים אחוז הנחה על כל הנעליים. || Yes; Today~היום~adv; all~כל~det; shoes~נעליים~n; are; twenty percent off~עשרים אחוז הנחה~phr
+B: Oh, great! So how much is it? || אה, מעולה! אז כמה זה? || Oh; great~מעולה~adj; So~אז~conj; how much~כמה~q; is; it~זה~pron
+A: Sixty-four dollars for the shoes. || שישים וארבעה דולר לנעליים. || Sixty-four~שישים וארבע~num; dollars~דולרים~n; for; the; shoes~נעליים~n
+B: Okay, I want the shoes and the socks. || בסדר, אני רוצה את הנעליים ואת הגרביים. || Okay; I; want~רוצה~v; the; shoes~נעליים~n; and; the; socks~גרביים~n
+A: Perfect. That is seventy-four dollars. You can pay over there. || מצוין. זה שבעים וארבעה דולר. אפשר לשלם שם. || Perfect~מצוין~adj; That~זה~pron; is; seventy-four~שבעים וארבע~num; dollars~דולרים~n; You~(אתה — כאן: "אפשר")~pron; can~יכול~aux; pay~לשלם~v; over there~שם~phr
+B: Thank you for your help! || תודה על העזרה! || Thank you~תודה~phr; for~על~prep; your; help~עזרה~n
+A: You are welcome. Have fun running! || בשמחה. תהנה בריצה! || You are welcome~בשמחה / על לא דבר~phr; Have fun~תהנה~phr; running~(ב)ריצה~n

@@ -1,0 +1,14 @@
+# built / too large for GitHub (they ship inside the installer)
+runtime/
+models/whisper-small.en/
+*.exe
+
+# private to this computer
+profile.txt
+config.json
+English Master.lnk
+
+# python / tooling noise
+__pycache__/
+*.pyc
+stt-venv/

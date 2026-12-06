@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך עובד המפעיל</title>
+<style>
+  :root{
+    --bg:#f7f7f9; --card:#fff; --ink:#1d2030; --dim:#5a6076; --line:#e3e5ec;
+    --code-bg:#1e2130; --code-ink:#e6e8f0; --accent:#4f46e5; --warn-bg:#fff6e6;
+    --warn-line:#e7a33e; --ok-bg:#eef7ef; --ok-line:#4a9e5c;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --bg:#14161e; --card:#1b1e28; --ink:#e8eaf2; --dim:#9aa1b8; --line:#2b2f3d;
+      --code-bg:#0f1119; --code-ink:#e6e8f0; --accent:#8b85f5; --warn-bg:#2b2316;
+      --warn-line:#c98f32; --ok-bg:#16261a; --ok-line:#4a9e5c;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:32px 16px 72px; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,Arial,sans-serif; font-size:17px; line-height:1.75;
+  }
+  .wrap{max-width:860px; margin:0 auto}
+  header{margin-bottom:28px; padding-bottom:20px; border-bottom:2px solid var(--line)}
+  h1{font-size:30px; margin:0 0 6px}
+  .sub{color:var(--dim); font-size:16px; margin:0}
+  h2{
+    font-size:23px; margin:38px 0 12px; padding-top:22px;
+    border-top:1px solid var(--line);
+  }
+  h2:first-of-type{border-top:0; padding-top:0}
+  h3{font-size:18px; margin:26px 0 8px; color:var(--accent)}
+  p{margin:12px 0}
+  ul,ol{margin:12px 0; padding-inline-start:26px}
+  li{margin:7px 0}
+  code{
+    background:var(--code-bg); color:var(--code-ink); padding:2px 6px;
+    border-radius:5px; font-family:Consolas,"Courier New",monospace;
+    font-size:15px; direction:ltr; display:inline-block;
+  }
+  pre{
+    background:var(--code-bg); color:var(--code-ink); padding:16px 18px;
+    border-radius:10px; overflow-x:auto; direction:ltr; text-align:left;
+    font-family:Consolas,"Courier New",monospace; font-size:14.5px; line-height:1.6;
+  }
+  pre code{background:none; padding:0; font-size:inherit; display:block}
+  .box{
+    background:var(--card); border:1px solid var(--line); border-radius:12px;
+    padding:4px 22px 18px; margin:18px 0;
+  }
+  .note{
+    background:var(--warn-bg); border-inline-start:4px solid var(--warn-line);
+    border-radius:8px; padding:14px 18px; margin:18px 0;
+  }
+  .good{
+    background:var(--ok-bg); border-inline-start:4px solid var(--ok-line);
+    border-radius:8px; padding:14px 18px; margin:18px 0;
+  }
+  .note strong,.good strong{display:block; margin-bottom:4px}
+  table{border-collapse:collapse; width:100%; margin:16px 0; font-size:16px}
+  th,td{border:1px solid var(--line); padding:9px 12px; text-align:right}
+  th{background:var(--card); font-weight:600}
+  td code{font-size:14px}
+  footer{margin-top:50px; padding-top:18px; border-top:1px solid var(--line); color:var(--dim); font-size:15px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>איך עובד המפעיל</h1>
+  <p class="sub">הסבר על <code>English Master.vbs</code> — ואיך לכתוב סקריפט כזה לבד</p>
+</header>
+
+<h2>מה הקובץ הזה בכלל עושה</h2>
+
+<p>
+English Master היא תוכנת דפדפן. כדי שהמיקרופון יעבוד והנתונים יישמרו, היא חייבת לרוץ
+מכתובת <code>http://localhost</code> ולא מקובץ בודד על הדיסק. לכן צריך שני דברים יקרו יחד:
+</p>
+
+<ol>
+  <li>שרת קטן יעלה ברקע (<code>server.js</code>) ויגיש את התוכנה</li>
+  <li>Chrome ייפתח על הכתובת הזו, בחלון נקי בלי סרגלים</li>
+</ol>
+
+<p>
+המפעיל הוא קובץ VBScript — שפת סקריפטים מובנית בווינדוס — שעושה בדיוק את שני הדברים האלה
+בלחיצה אחת. היתרון המרכזי שלו על קובץ <code>.bat</code> הוא שהוא יכול להריץ תוכנות
+<strong>בלי שום חלון שחור</strong>.
+</p>
+
+<div class="note">
+  <strong>שתי נקודות קריטיות שאסור לשנות</strong>
+  הכתובת חייבת להישאר <code>localhost:8777</code> בדיוק — כל ההתקדמות של הלומדים שמורה
+  בדפדפן תחת הכתובת הזו, ו-<code>127.0.0.1:8777</code> נחשב "אתר אחר" לגמרי והנתונים ייראו
+  כאילו נעלמו. בנוסף, Chrome חייב להיפתח עם <code>--profile-directory="Profile 3"</code>,
+  כי שם שמורים הנתונים.
+</div>
+
+<h2>יצירת הקובץ</h2>
+
+<p>פתח <strong>Notepad</strong>, כתוב את הקוד, ואז <strong>File → Save As</strong>:</p>
+
+<table>
+  <tr><th>שדה</th><th>מה לבחור</th><th>למה</th></tr>
+  <tr>
+    <td>Save as type</td>
+    <td><strong>All Files</strong></td>
+    <td>אחרת תקבל <code>launcher.vbs.txt</code> שלא עושה כלום</td>
+  </tr>
+  <tr>
+    <td>File name</td>
+    <td><code>launcher.vbs</code></td>
+    <td>הסיומת היא מה שאומר לווינדוס להריץ ולא לפתוח</td>
+  </tr>
+  <tr>
+    <td>Encoding</td>
+    <td><strong>UTF-16 LE</strong> או ANSI</td>
+    <td>אם יש עברית בקוד. UTF-8 יציג ג'יבריש</td>
+  </tr>
+</table>
+
+<p>לחיצה כפולה על הקובץ מריצה אותו.</p>
+
+<h2>הגרסה המינימלית שעובדת</h2>
+
+<p>חמש שורות, וזה כל הרעיון:</p>
+
+<pre><code>Set sh = CreateObject("WScript.Shell")
+sh.CurrentDirectory = "C:\Users\USER\Desktop\נתן\EnglishMaster"
+sh.Run "node server.js 8777 --auto-exit", 0, False
+WScript.Sleep 3000
+sh.Run """C:\Program Files\Google\Chrome\Application\chrome.exe"" --app=http://localhost:8777/", 1, False</code></pre>
+
+<div class="box">
+
+<h3>CreateObject("WScript.Shell")</h3>
+<p>
+פותח את "הכלי" של ווינדוס שיודע להריץ תוכנות. בלי זה לסקריפט אין ידיים — הוא יכול לחשב,
+אבל לא להפעיל שום דבר.
+</p>
+
+<h3>sh.Run פקודה, מספר, False</h3>
+<p>מריץ תוכנה. המספר באמצע הוא כל הקסם:</p>
+<ul>
+  <li><code>0</code> — הרץ <strong>בלי שום חלון</strong>. זה מה שמסתיר את החלון השחור של השרת.</li>
+  <li><code>1</code> — הרץ בחלון רגיל. ככה נפתח Chrome.</li>
+</ul>
+<p>
+ה-<code>False</code> בסוף אומר "אל תחכה שזה יסתיים, תמשיך לשורה הבאה". אם תשים
+<code>True</code> הסקריפט ייתקע עד שהתוכנה תיסגר — מה שלא רוצים כאן, כי השרת אמור לרוץ
+כל הזמן.
+</p>
+
+<h3>WScript.Sleep 3000</h3>
+<p>
+המתנה של 3 שניות (המספר במילישניות). בלי זה Chrome ייפתח לפני שהשרת הספיק לעלות,
+ותקבל דף שגיאה או דף לבן.
+</p>
+
+<h3>המרכאות הכפולות</h3>
+<p>
+בתוך מחרוזת ב-VBScript, מרכאה כפולה נכתבת <strong>פעמיים</strong>. לכן
+<code>"""C:\Program Files\..."""</code> נראה מוזר. צריך את המרכאות האלה כי בנתיב של Chrome
+יש רווח ב-<code>Program Files</code>, ובלעדיהן ווינדוס יחשוב שמדובר בשתי פקודות נפרדות.
+</p>
+
+</div>
+
+<h2>שלושת השיפורים שבאמת משנים</h2>
+
+<h3>1. שהקובץ יעבוד מכל מקום</h3>
+
+<p>נתיב קבוע נשבר ברגע שמעבירים את התיקייה. במקומו:</p>
+
+<pre><code>Set fso = CreateObject("Scripting.FileSystemObject")
+base = fso.GetParentFolderName(WScript.ScriptFullName)
+sh.CurrentDirectory = base</code></pre>
+
+<p>
+<code>WScript.ScriptFullName</code> הוא הנתיב של הסקריפט עצמו, ו-<code>GetParentFolderName</code>
+לוקח ממנו את התיקייה. עכשיו אפשר להעביר את כל התיקייה לכונן אחר וזה עדיין יעבוד.
+</p>
+
+<h3>2. לבדוק שהשרת עלה במקום לנחש</h3>
+
+<p>
+ה-<code>Sleep 3000</code> הוא ניחוש. אם המחשב איטי זה ייכשל, ואם הוא מהיר בזבזת 3 שניות
+בכל הפעלה. במקום זה — שואלים את השרת אם הוא ער:
+</p>
+
+<pre><code>Function Alive(u)
+  Dim x
+  Alive = False
+  On Error Resume Next
+  Set x = CreateObject("MSXML2.ServerXMLHTTP.6.0")
+  x.setProxy 1
+  x.setTimeouts 1000, 1000, 1000, 3000
+  x.Open "GET", u, False
+  x.Send
+  If Err.Number = 0 Then
+    If x.Status = 204 Or x.Status = 200 Then Alive = True
+  End If
+  Err.Clear
+  On Error GoTo 0
+End Function</code></pre>
+
+<p>
+<code>On Error Resume Next</code> אומר "אם תהיה שגיאה, אל תקרוס — תמשיך לשורה הבאה".
+בלעדיו, ניסיון לפנות לשרת שעוד לא קיים מפיל את כל הסקריפט. ואז בודקים את
+<code>Err.Number</code> — אפס פירושו שהכל עבר חלק.
+</p>
+
+<div class="note">
+  <strong>setProxy 1 — הבאג שהפיל את המפעיל</strong>
+  הרכיב הישן <code>MSXML2.XMLHTTP</code> עובר דרך הגדרות ה-proxy של ווינדוס, ובמחשב עם סינון
+  תוכן גם פנייה ל-localhost נחסמת שם. התוצאה: המפעיל מכריז "לא הצלחתי להפעיל את השרת"
+  בזמן שהשרת עובד מצוין.
+  <br><br>
+  הפתרון הוא <code>MSXML2.ServerXMLHTTP.6.0</code> יחד עם <code>setProxy 1</code>,
+  שמשמעותו "התחבר ישירות, התעלם מכל proxy".
+</div>
+
+<p>ואז, במקום המתנה קבועה — לולאה שמפסיקה ברגע שהשרת עונה:</p>
+
+<pre><code>For i = 1 To 60
+  WScript.Sleep 250
+  If Alive("http://127.0.0.1:8777/__alive") Then Exit For
+Next</code></pre>
+
+<p>
+רבע שנייה כפול 60 = עד 15 שניות המתנה מקסימום, אבל ברגע שהשרת עונה ממשיכים מיד.
+<code>Exit For</code> קופץ החוצה מהלולאה.
+</p>
+
+<h3>3. לא להניח איפה Chrome מותקן</h3>
+
+<pre><code>cands = Array( _
+  "C:\Program Files\Google\Chrome\Application\chrome.exe", _
+  "C:\Program Files (x86)\Google\Chrome\Application\chrome.exe", _
+  sh.ExpandEnvironmentStrings("%LOCALAPPDATA%") & "\Google\Chrome\Application\chrome.exe")
+For Each c In cands
+  If chrome = "" Then
+    If fso.FileExists(c) Then chrome = c
+  End If
+Next</code></pre>
+
+<p>
+<code>FileExists</code> בודק אם קובץ קיים, וככה בוחרים את המיקום הראשון שנמצא.
+הקו התחתון <code>_</code> בסוף שורה הוא "המשך בשורה הבאה" — ככה שוברים שורה ארוכה ב-VBScript.
+<code>ExpandEnvironmentStrings</code> מתרגם משתני סביבה כמו <code>%LOCALAPPDATA%</code>
+לנתיב האמיתי.
+</p>
+
+<h2>הדגלים של Chrome</h2>
+
+<table>
+  <tr><th>דגל</th><th>מה הוא עושה</th></tr>
+  <tr>
+    <td><code>--app=URL</code></td>
+    <td>פותח חלון נקי בלי שורת כתובת, בלי טאבים, בלי סימניות — נראה כמו תוכנה רגילה</td>
+  </tr>
+  <tr>
+    <td><code>--profile-directory="Profile 3"</code></td>
+    <td>איזה פרופיל Chrome לפתוח. כאן זה קריטי: הנתונים שמורים בפרופיל הזה</td>
+  </tr>
+  <tr>
+    <td><code>--window-size=1180,860</code></td>
+    <td>גודל החלון בפתיחה</td>
+  </tr>
+  <tr>
+    <td><code>--new-window</code></td>
+    <td>מכריח חלון חדש במקום להיצמד לחלון קיים</td>
+  </tr>
+</table>
+
+<h2>איך לאתר תקלות</h2>
+
+<p>
+כשמשהו לא עובד, הרץ את הסקריפט מ-PowerShell עם <code>cscript</code> במקום לחיצה כפולה:
+</p>
+
+<pre><code>cscript //nologo "C:\Users\USER\Desktop\נתן\EnglishMaster\English Master.vbs"</code></pre>
+
+<p>
+זה אותו מנוע בדיוק, רק שהוא מדפיס שגיאות למסך עם מספר שורה במקום להציג חלון קופץ.
+ככה נמצא הבאג של ה-proxy.
+</p>
+
+<p>להדפסת ערך באמצע הקוד תוך כדי בדיקה:</p>
+
+<pre><code>WScript.Echo "הערך הוא: " & base</code></pre>
+
+<div class="good">
+  <strong>טיפ</strong>
+  אם הסקריפט "לא עושה כלום" בלחיצה כפולה — כמעט תמיד הסיבה היא שהקובץ נשמר בטעות
+  בתור <code>.vbs.txt</code>. הפעל הצגת סיומות קבצים ב-Explorer
+  (View → Show → File name extensions) ותראה מיד.
+</div>
+
+<h2>Windows Defender</h2>
+
+<p>
+הדפוס הזה — סקריפט שמריץ תהליכים בחלון מוסתר — הוא בדיוק מה ש-Defender מסמן. ב-29 בנובמבר 2026
+הוא מחק את <code>English Master.vbs</code> וסימן אותו כ-<code>Trojan:Script/ObfusScript.A!ml</code>.
+זהו זיהוי שגוי: הסקריפט לא ניגש לאינטרנט ולא עושה דבר מעבר להרמת שרת מקומי.
+</p>
+
+<p><strong>אם התוכנה לא נפתחת או מציגה דף לבן</strong> — בדוק קודם אם <code>English Master.vbs</code>
+עדיין קיים בתיקייה.</p>
+
+<ul>
+  <li><strong>הקובץ נעלם</strong> — לחיצה כפולה על <code>backup\restore-launcher</code>.
+      הוא מחזיר את המפעיל ומיד גם מפעיל את התוכנה.</li>
+  <li><strong>גם הגיבוי נעלם</strong> — Windows Security ← Protection history ←
+      לאתר את הפריט ← Restore.</li>
+  <li><strong>הקובץ קיים והתוכנה עדיין לא עולה</strong> — זו תקלה אחרת. הרץ אותו עם
+      <code>cscript</code> כמוסבר למעלה כדי לראות את השגיאה.</li>
+</ul>
+
+<p>
+הפתרון שסוגר את הסיפור לתמיד הוא חריג ב-Windows Security:
+Virus &amp; threat protection ← Manage settings ← Exclusions ← Add an exclusion ← Folder.
+<strong>חייבים את הממשק הגרפי</strong> — הפקודה <code>Add-MpPreference</code> נכשלת במחשב הזה
+כי Tamper Protection מופעל, וזה חוסם הוספת חריגים דרך PowerShell בכוונה.
+</p>
+
+<h2>מילון מהיר</h2>
+
+<table>
+  <tr><th>פקודה</th><th>מה היא עושה</th></tr>
+  <tr><td><code>Set x = CreateObject(...)</code></td><td>יוצר רכיב של ווינדוס. <code>Set</code> חובה כשמציבים אובייקט</td></tr>
+  <tr><td><code>Dim a, b, c</code></td><td>הכרזה על משתנים</td></tr>
+  <tr><td><code>Option Explicit</code></td><td>מחייב להכריז על כל משתנה. תופס שגיאות כתיב בשמות</td></tr>
+  <tr><td><code>&amp;</code></td><td>מחבר מחרוזות: <code>"שלום " &amp; name</code></td></tr>
+  <tr><td><code>_</code> בסוף שורה</td><td>המשך בשורה הבאה</td></tr>
+  <tr><td><code>'</code> בתחילת שורה</td><td>הערה — לא מורץ</td></tr>
+  <tr><td><code>MsgBox "טקסט", 16, "כותרת"</code></td><td>חלון הודעה. 16 = אייקון שגיאה</td></tr>
+  <tr><td><code>WScript.Quit 1</code></td><td>מסיים את הסקריפט</td></tr>
+  <tr><td><code>vbCrLf</code></td><td>ירידת שורה בתוך טקסט</td></tr>
+</table>
+
+<footer>
+  המפעיל המלא נמצא בקובץ <code>English Master.vbs</code> בתיקייה הזו, עם הערות בעברית
+  לאורך הקוד. עותק גיבוי שלו שמור ב-<code>backup\launcher.txt</code>.
+</footer>
+
+</div>
+</body>
+</html>

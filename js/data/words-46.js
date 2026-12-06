@@ -1,0 +1,37 @@
+'use strict';
+/* ===== הרחבה 36: B1 — נסיעות, רכב, ספורט (השלמות) ===== */
+W(3, 'travel', [
+["baggage","n","מטען / כבודה","Collect your baggage at carousel 3.","אספו את המטען במסוע 3."],
+["carriage","n","קרון / כרכרה","We sat in the first carriage.","ישבנו בקרון הראשון."],
+["check-in","n","צ'ק-אין / קבלה","Check-in opens two hours before the flight.","הצ'ק-אין נפתח שעתיים לפני הטיסה."],
+["compartment","n","תא (ברכבת)","We had a compartment to ourselves.","היה לנו תא לעצמנו."],
+["departure lounge","n","אולם המראות","Wait in the departure lounge.","חכו באולם ההמראות."],
+["excursion","n","סיור / טיול יום","We went on an excursion to the old city.","יצאנו לסיור בעיר העתיקה."],
+["guidebook","n","מדריך (ספר)","The guidebook recommends this café.","המדריך ממליץ על בית הקפה הזה."],
+["jet","n","מטוס סילון","A private jet landed.","מטוס סילון פרטי נחת."],
+["motorway","n","כביש מהיר","Take the motorway north.","סע בכביש המהיר צפונה."],
+["overbook","v","להזמין יתר על המידה","The flight was overbooked.","הטיסה הייתה בתפוסת יתר."],
+["stopover","n","עצירת ביניים","We had a stopover in Rome.","הייתה לנו עצירת ביניים ברומא."],
+["terminal","n","טרמינל","Our flight leaves from Terminal 3.","הטיסה שלנו יוצאת מטרמינל 3."],
+["voyage","n","מסע (בים)","The voyage took three weeks.","המסע נמשך שלושה שבועות."],
+["bonnet","n","מכסה מנוע","Open the bonnet.","פתח את מכסה המנוע."],
+["boot","n","תא מטען (ברכב)","Put the bags in the boot.","שים את התיקים בתא המטען."],
+["ignition","n","הצתה / מתג התנעה","Turn the key in the ignition.","סובב את המפתח בהתנעה."],
+["number plate","n","לוחית רישוי","I noted the number plate.","רשמתי את לוחית הרישוי."],
+["puncture","n","פנצ'ר","We had a puncture on the way.","היה לנו פנצ'ר בדרך."],
+["tyre","n","צמיג","Check the tyre pressure.","בדוק את לחץ האוויר בצמיגים."],
+["windscreen","n","שמשה קדמית","The windscreen is dirty.","השמשה הקדמית מלוכלכת."],
+["reverse","v","לנסוע אחורה / להפוך","Reverse into the parking space.","סע אחורה לתוך החניה."],
+["swerve","v","לסטות בפתאומיות","The car swerved to avoid the dog.","המכונית סטתה כדי לא לפגוע בכלב."],
+["tow","v","לגרור","The car was towed away.","המכונית נגררה."],
+]);
+W(3, 'sports', [
+["archer","n","קשת (ספורטאי)","The archer hit the target.","הקשת פגע במטרה."],
+["cheerleader","n","מעודדת","The cheerleaders danced at half-time.","המעודדות רקדו במחצית."],
+["hockey","n","הוקי","He plays ice hockey.","הוא משחק הוקי קרח."],
+["javelin","n","כידון (הטלה)","She threw the javelin 60 metres.","היא הטילה את הכידון 60 מטר."],
+["podium","n","פודיום / דוכן","The winners stood on the podium.","המנצחים עמדו על הפודיום."],
+["rugby","n","רוגבי","Rugby is popular in Wales.","רוגבי פופולרי בוויילס."],
+["squash","n","סקווש","We play squash on Tuesdays.","אנחנו משחקים סקווש בימי שלישי."],
+["umpire","n","שופט (טניס, קריקט)","The umpire called the ball out.","השופט קבע שהכדור בחוץ."],
+]);

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>English Master — מדריך התקנה ושימוש</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; max-width: 820px; margin: 30px auto; padding: 0 20px; line-height: 1.7; color: #1f2430; background: #fafafc; }
+  h1 { color: #5b3fd1; margin-bottom: 4px; }
+  h2 { color: #5b3fd1; border-bottom: 2px solid #e4defa; padding-bottom: 4px; margin-top: 36px; }
+  .sub { color: #666; margin-top: 0; }
+  .box { background: #fff; border: 1px solid #e4defa; border-radius: 10px; padding: 14px 20px; margin: 14px 0; }
+  .ok { border-right: 5px solid #2e9d5b; }
+  .warn { border-right: 5px solid #e0a100; }
+  code, kbd { background: #f0edfb; padding: 1px 6px; border-radius: 4px; font-family: Consolas, monospace; direction: ltr; unicode-bidi: embed; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  td, th { border: 1px solid #e4defa; padding: 8px 10px; text-align: right; vertical-align: top; }
+  th { background: #f4f1fd; }
+  ol li, ul li { margin: 4px 0; }
+</style>
+</head>
+<body>
+
+<h1>English Master</h1>
+<p class="sub">תוכנה ללימוד אנגלית — מדריך התקנה ושימוש</p>
+
+<div class="box ok">
+  <b>בקצרה:</b> מריצים את קובץ ההתקנה ← לוחצים "כן" ← פותחים את <b>English Master</b> מקיצור הדרך בשולחן העבודה.
+  כל התוכנה עובדת מיד, בלי להתקין שום דבר נוסף — חוץ מ<b>שיחה קולית עם AI</b>, שדורשת הכנה חד-פעמית (סעיף 3).
+</div>
+
+<h2>1. התקנה</h2>
+<ol>
+  <li>לחיצה כפולה על קובץ ההתקנה <b>EnglishMaster-Setup.exe</b>.</li>
+  <li>אם מופיעה אזהרה כחולה של Windows ("Windows הגן על המחשב") — לוחצים <b>מידע נוסף</b> ← <b>הפעל בכל זאת</b>.
+      האזהרה מופיעה כי התוכנה חדשה ואינה חתומה דיגיטלית, לא כי יש בה בעיה.</li>
+  <li>בחלון שנפתח לוחצים <b>כן</b>. ההתקנה לוקחת פחות מדקה ולא דורשת הרשאות מנהל.</li>
+  <li>בסוף אפשר לפתוח את התוכנה מיד.</li>
+</ol>
+<p>התוכנה מותקנת בתיקייה <code>%LOCALAPPDATA%\Programs\English Master</code>, ונוצר קיצור דרך בשולחן העבודה ובתפריט התחל.</p>
+
+<h2>2. מה צריך במחשב</h2>
+<table>
+  <tr><th>רכיב</th><th>צריך להתקין?</th></tr>
+  <tr><td>Windows 10 או 11 (64 ביט)</td><td>—</td></tr>
+  <tr><td>Node.js (מפעיל את השרת המקומי)</td><td><b>לא</b> — מגיע עם התוכנה</td></tr>
+  <tr><td>דפדפן</td><td><b>לא</b> — משתמש ב-Chrome אם יש, ואם אין — ב-Edge שקיים בכל Windows</td></tr>
+  <tr><td>זיהוי דיבור (Whisper + Python)</td><td><b>לא</b> — מגיע עם התוכנה</td></tr>
+  <tr><td>מיקרופון</td><td>רק לתרגילי הדיבור ולשיחה הקולית</td></tr>
+  <tr><td>Ollama + מודל שפה</td><td><b>כן</b>, רק בשביל השיחה הקולית עם AI (סעיף 3)</td></tr>
+</table>
+
+<h2>3. שיחה קולית עם AI (הכנה חד-פעמית)</h2>
+<p>הלשונית "שיחה" מנהלת שיחה באנגלית עם מודל AI שרץ על המחשב עצמו — שום הקלטה לא יוצאת לאינטרנט.
+המודל גדול מכדי לצרף אותו לקובץ ההתקנה, ולכן מתקינים אותו פעם אחת:</p>
+<ol>
+  <li>מורידים ומתקינים את <b>Ollama</b> מהאתר <code>https://ollama.com/download</code> (כפתור Download for Windows).</li>
+  <li>בתפריט התחל ← תיקיית <b>English Master</b> ← מריצים את
+      <b>הורדת מודל לשיחה</b>. נפתח חלון שחור שמוריד את המודל (כ-2.3GB, חד-פעמי).
+      <br>אפשר גם ידנית: פותחים PowerShell ומקלידים <code>ollama pull qwen3:4b-instruct</code></li>
+  <li>פותחים את English Master ← לשונית <b>שיחה</b>. בכניסה הראשונה טעינת המודל לוקחת עד דקה.</li>
+</ol>
+<div class="box warn">
+  <b>מחשב חזק (זיכרון 32GB ומעלה)?</b> אפשר מודל איכותי יותר: <code>ollama pull qwen3:30b-a3b-instruct-2507-q4_K_M</code> (כ-18GB).
+  בחירת המודל: בלשונית שיחה ← מתקדם.<br>
+  <b>מחשב חלש (זיכרון 8GB)?</b> השיחה תעבוד, אבל לאט. כל שאר התוכנה לא מושפעת.<br>
+  <b>אינטרנט מסונן?</b> אם האתר או ההורדה חסומים — פנו לספק הסינון ובקשו לאשר את ollama.com.
+</div>
+
+<h2>4. שימוש ראשון</h2>
+<ul>
+  <li>בפתיחה הראשונה אפשר לעשות <b>מבחן רמה</b> קצר, או להתחיל ישר ללמוד.</li>
+  <li>כשתרגיל דיבור או השיחה מבקשים מיקרופון — הדפדפן ישאל פעם אחת. לוחצים <b>אישור</b>.</li>
+  <li>כמה לומדים באותו מחשב? לוחצים על השם בתחתית סרגל הצד ← <b>פרופיל חדש</b>. לכל אחד התקדמות נפרדת.</li>
+</ul>
+
+<h2>5. איפה נשמרת ההתקדמות</h2>
+<p>ההתקדמות נשמרת על המחשב בלבד, באחסון נפרד ששייך רק לתוכנה:
+<code>%LOCALAPPDATA%\English Master\browser</code></p>
+<ul>
+  <li>עדכון או התקנה מחדש של התוכנה <b>לא</b> מוחקים את ההתקדמות.</li>
+  <li><b>גיבוי:</b> הגדרות ← ייצוא גיבוי (לכל פרופיל בנפרד). שחזור: הגדרות ← ייבוא.</li>
+  <li><b>מעבר למחשב אחר:</b> מייצאים גיבוי, מתקינים במחשב החדש ומייבאים.</li>
+</ul>
+
+<h2>6. תקלות נפוצות</h2>
+<table>
+  <tr><th>מה קורה</th><th>מה עושים</th></tr>
+  <tr><td>לחיצה על קיצור הדרך לא עושה כלום / האנטי-וירוס מחק את <code>English Master.vbs</code></td>
+      <td>בתיקיית התוכנה ← <code>backup</code> ← לחיצה כפולה על <b>restore-launcher.cmd</b>. הוא משחזר את המפעיל ופותח את התוכנה.</td></tr>
+  <tr><td>"לא הצלחתי להפעיל את השרת המקומי"</td>
+      <td>תוכנה אחרת תופסת את פורט 8777. מפעילים מחדש את המחשב ומנסים שוב.</td></tr>
+  <tr><td>עמוד לבן</td>
+      <td>סוגרים את חלון התוכנה, מחכים 2 דקות ופותחים שוב.</td></tr>
+  <tr><td>בלשונית שיחה: "Ollama לא פועל" / "Ollama לא ענה"</td>
+      <td>בודקים שהסמל של Ollama (לאמה) מופיע ליד השעון. אם לא — מפעילים את Ollama מתפריט התחל.</td></tr>
+  <tr><td>בלשונית שיחה: "אין מודלים ב-Ollama"</td>
+      <td>מריצים <b>הורדת מודל לשיחה.cmd</b> (סעיף 3).</td></tr>
+  <tr><td>המיקרופון לא עובד</td>
+      <td>הגדרות ← בדיקת מיקרופון. אם נחסם — בהגדרות Windows ← פרטיות ← מיקרופון, לאפשר גישה לאפליקציות שולחן עבודה.</td></tr>
+</table>
+
+<h2>7. הסרה</h2>
+<p>הגדרות Windows ← אפליקציות ← <b>English Master</b> ← הסר.
+ההתקדמות לא נמחקת בהסרה. כדי למחוק גם אותה — מוחקים את התיקייה <code>%LOCALAPPDATA%\English Master</code>.</p>
+
+</body>
+</html>
