@@ -501,6 +501,14 @@ const Prog = {
     Store.save();
   },
   markKnown(id) { const p = this.ensure(id); const wasNew = p.s === 'new'; p.s = 'known'; p.iv = 180; p.reps = Math.max(p.reps, 5); p.due = Date.now() + 180 * DAY; p.last = Date.now(); if (wasNew) Hist.add('new'); Store.save(); },
+  /** "לא בטוח/ה במילה": חוזרת למצב "בלמידה" ומופיעה בחזרה הקרובה, בלי להיחשב טעות
+      (ההיסטוריה — נכון/טעויות, מועדף, הערה — נשמרת) */
+  canRelearn(id) { return ['review', 'mastered', 'known'].includes(this.status(id)); },
+  toLearning(id) {
+    const p = this.get(id); if (!p || p.s === 'new') return;
+    p.s = 'learning'; p.iv = 0; p.reps = 0; p.ef = Math.max(1.3, p.ef - 0.15); p.due = Date.now(); p.last = Date.now();
+    Store.save();
+  },
   reset(id) { const p = this.get(id); if (!p) return; const keep = { fav: p.fav, note: p.note }; delete Store.state.progress[id]; Object.assign(this.ensure(id), keep); Store.save(); },
   toggleFav(id) { const p = this.ensure(id); p.fav = !p.fav; Store.save(); return p.fav; },
   /* --- הגייה: pn = מס' אמירות, pa = ממוצע ציון, pb = הציון הטוב ביותר --- */

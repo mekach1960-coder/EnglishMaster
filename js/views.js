@@ -34,6 +34,7 @@ function openWord(id) {
     <div class="modal-actions" style="justify-content:flex-start">
       <button class="btn" id="wd-fav">${Prog.isFav(w.id) ? '⭐ במועדפים' : '☆ הוסף למועדפים'}</button>
       ${s === 'new' ? '<button class="btn" id="wd-known">✅ אני מכיר/ה</button>' : '<button class="btn" id="wd-reset">↺ איפוס התקדמות</button>'}
+      ${Prog.canRelearn(w.id) ? '<button class="btn" id="wd-relearn" title="המילה תחזור למצב &quot;בלמידה&quot; ותופיע בחזרה הקרובה. ההתקדמות לא נמחקת.">📖 להחזיר ללמידה</button>' : ''}
       ${s !== 'new' && s !== 'known' ? '<button class="btn" id="wd-now">⏱ לחזרה עכשיו</button>' : ''}
       ${w.custom ? '<button class="btn" id="wd-edit">✏️ עריכה</button><button class="btn danger" id="wd-del">🗑 מחיקה</button>' : ''}
     </div></div>`);
@@ -43,6 +44,7 @@ function openWord(id) {
   $('#wd-fav', m).onclick = () => { const f = Prog.toggleFav(w.id); $('#wd-fav', m).textContent = f ? '⭐ במועדפים' : '☆ הוסף למועדפים'; App.refreshIfDict(); };
   const k = $('#wd-known', m); if (k) k.onclick = () => { Prog.markKnown(w.id); Achievements.check(); toast('סומנה כידועה', 'success'); Modal.close(); App.refresh(); };
   const r = $('#wd-reset', m); if (r) r.onclick = async () => { if (await Modal.confirm('איפוס מילה', 'ההתקדמות של המילה תימחק והיא תחזור למצב "חדש".', { danger: true, okText: 'איפוס' })) { Prog.reset(w.id); App.refresh(); } };
+  const rl = $('#wd-relearn', m); if (rl) rl.onclick = () => { Prog.toLearning(w.id); toast('המילה הועברה ללמידה ותופיע בחזרה הקרובה', 'success'); Modal.close(); App.refresh(); };
   const n = $('#wd-now', m); if (n) n.onclick = () => { Prog.ensure(w.id).due = Date.now(); Store.save(); toast('המילה תופיע בחזרה הבאה'); Modal.close(); App.refresh(); };
   const e = $('#wd-edit', m); if (e) e.onclick = () => customWordForm(w);
   const d = $('#wd-del', m); if (d) d.onclick = async () => { if (await Modal.confirm('מחיקת מילה', `למחוק את "${esc(w.word)}" מהמילון האישי?`, { danger: true, okText: 'מחיקה' })) { Words.deleteCustom(w.id); App.refresh(); } };
