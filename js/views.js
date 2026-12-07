@@ -223,7 +223,8 @@ Views.practice = {
     const s = this.state;
     switch (s.source) {
       case 'learned': return Words.all.filter(w => Prog.isLearned(w.id));
-      case 'due': return Prog.dueList();
+      case 'review': return Words.all.filter(w => Prog.status(w.id) === 'review');
+      case 'learning': return Words.all.filter(w => Prog.status(w.id) === 'learning');
       case 'level': return Words.all.filter(w => w.level === (s.level || Store.state.settings.level) && (s.allWords || Prog.isLearned(w.id)));
       case 'cat': return Words.all.filter(w => w.cat === s.cat && (s.allWords || Prog.isLearned(w.id)));
       case 'difficult': return Prog.difficultList();
@@ -235,7 +236,8 @@ Views.practice = {
   },
   render(el) {
     const s = this.state, st = Store.state.settings; if (!s.level) s.level = st.level; if (!s.cat) s.cat = 'basics';
-    const srcPool = this.pool(); const c = Prog.counts(); const dueN = s.source === 'due' ? srcPool.length : Prog.dueList().length;
+    if (s.source === 'due') s.source = 'review';
+    const srcPool = this.pool(); const c = Prog.counts();
     const isSpeech = SPEECH_TYPES.includes(s.type);
     const pool = isSpeech ? srcPool.filter(w => speechFits(s.type, w)) : srcPool;
     const spOff = isSpeech && !Speech.available();
@@ -250,11 +252,12 @@ Views.practice = {
       <div class="card mt"><h3>אילו מילים?</h3>
         <div class="radio-list">
           <label><input type="radio" name="src" value="learned" ${s.source === 'learned' ? 'checked' : ''}> כל המילים שלמדתי <span class="muted small">(${c.learned})</span></label>
-          <label><input type="radio" name="src" value="due" ${s.source === 'due' ? 'checked' : ''}> מילים שמחכות לחזרה <span class="muted small">(${dueN})</span></label>
+          <label><input type="radio" name="src" value="learning" ${s.source === 'learning' ? 'checked' : ''}> מילים בלמידה <span class="muted small">(${c.learning})</span></label>
+          <label><input type="radio" name="src" value="review" ${s.source === 'review' ? 'checked' : ''}> מילים בחזרה <span class="muted small">(${c.review})</span></label>
+          <label><input type="radio" name="src" value="mastered" ${s.source === 'mastered' ? 'checked' : ''}> מילים בשליטה (כולל ידועות) <span class="muted small">(${c.mastered + c.known})</span></label>
           <label><input type="radio" name="src" value="recent" ${s.source === 'recent' ? 'checked' : ''}> מילים מהשבוע האחרון</label>
           <label><input type="radio" name="src" value="difficult" ${s.source === 'difficult' ? 'checked' : ''}> מילים קשות לי <span class="muted small">(${c.difficult})</span></label>
           <label><input type="radio" name="src" value="fav" ${s.source === 'fav' ? 'checked' : ''}> מועדפים <span class="muted small">(${c.fav})</span></label>
-          <label><input type="radio" name="src" value="mastered" ${s.source === 'mastered' ? 'checked' : ''}> מילים בשליטה (רענון) <span class="muted small">(${c.mastered + c.known})</span></label>
           <label><input type="radio" name="src" value="level" ${s.source === 'level' ? 'checked' : ''}> לפי רמה: <select class="input" id="pr-level" style="width:auto;padding:.2rem .5rem">${[1, 2, 3, 4, 5].map(l => `<option value="${l}" ${s.level === l ? 'selected' : ''}>${LEVELS[l].code} ${LEVELS[l].name}</option>`).join('')}</select></label>
           <label><input type="radio" name="src" value="cat" ${s.source === 'cat' ? 'checked' : ''}> לפי קטגוריה: <select class="input" id="pr-cat" style="width:auto;padding:.2rem .5rem">${Object.entries(CATS).map(([k, v]) => `<option value="${k}" ${s.cat === k ? 'selected' : ''}>${CAT_ICONS[k]} ${v}</option>`).join('')}</select></label>
         </div>
