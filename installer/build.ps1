@@ -23,7 +23,7 @@ try {
   $skip = @((Join-Path $app 'profile.txt'), (Join-Path $app '.gitignore'), (Join-Path $app '.gitattributes'), $out)
   $files = Get-ChildItem -LiteralPath $app -Recurse -File -Force |
            Where-Object { -not $_.FullName.StartsWith($inst + '\') -and -not $_.FullName.StartsWith((Join-Path $app '.git') + '\') -and
-                          $_.FullName -notin $skip -and $_.FullName -notmatch '\\__pycache__\\' }
+                          $_.FullName -notin $skip -and $_.FullName -notmatch '\\__pycache__\\' -and $_.Extension -ne '.lnk' }   # .lnk = this computer's shortcut; install.ps1 makes its own
   foreach ($f in $files) {
     $rel = $f.FullName.Substring($app.Length + 1).Replace('\', '/')
     # already-compressed files are stored as-is (faster, same size)
