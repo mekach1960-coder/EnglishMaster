@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   English Master — מנוע תרגילים וסשנים
+   NY English Master — מנוע תרגילים וסשנים
    ============================================================ */
 
 const EX_TYPES = {
@@ -704,7 +704,7 @@ function speakRender(s, it, el, cfg) {
 
   if (Speech.insecure()) {
     res.innerHTML = `<div class="sp-note warn">⚠️ פתחתם את הקובץ ישירות, ולכן ייתכן שהדפדפן יחסום את המיקרופון.
-      אם זה קורה — סגרו והפעילו את הקיצור <b>English Master</b> שבתיקיית התוכנה.</div>`;
+      אם זה קורה — סגרו והפעילו את הקיצור <b>NY English Master</b> שבתיקיית התוכנה.</div>`;
   }
 
   const setLive = on => { mic.classList.toggle('live', on); mic.querySelector('.mi').textContent = on ? '⏹' : '🎤'; };
@@ -845,6 +845,10 @@ const Review = {
   start({ limit, mode } = {}) {
     let due = Prog.dueList();
     if (!due.length) { toast('אין מילים לחזרה כרגע 🎉', 'success'); return false; }
+    // מילים שכבר עלו בשעה האחרונה (למשל בסבב הקודם) — לסוף התור, כדי שסבבים רצופים יביאו מילים אחרות.
+    // הן עדיין יופיעו אם אין מספיק מילים אחרות לחזרה.
+    const now = Date.now(), seenAt = w => (Prog.get(w.id) || {}).last || 0;
+    due = [...due.filter(w => now - seenAt(w) > 60 * MIN), ...due.filter(w => now - seenAt(w) <= 60 * MIN).sort((a, b) => seenAt(a) - seenAt(b))];
     due = due.slice(0, limit || Store.state.settings.dailyReview);
     mode = mode || Store.state.settings.reviewMode;
     const items = due.map(w => ({ type: mode === 'flash' ? 'flash' : pickType(w), w }));
@@ -867,7 +871,9 @@ const Practice = {
       if (fit.length < 3) { toast(type === 'read' ? 'אין מספיק מילים עם משפט דוגמה בבחירה הזו' : 'אין מספיק מילים מתאימות לתרגיל דיבור', 'error', 4000); return false; }
       words = fit;
     }
-    words = shuffle(words).slice(0, count || words.length);
+    // קודם המילים שתורגלו הכי מזמן (או אף פעם) — כך סבבים רצופים עוברים על מילים אחרות ולא מגרילים שוב את אותן מילים
+    const seenAt = w => (Prog.get(w.id) || {}).last || 0;
+    words = shuffle(shuffle(words).sort((a, b) => seenAt(a) - seenAt(b)).slice(0, count || words.length));
     let items;
     if (type === 'match') {
       // קבוצות של עד 5, בלי שתי מילים עם אותו תרגום / אותו כתיב באותה קבוצה
