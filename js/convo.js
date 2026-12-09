@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   English Master — שיחה קולית עם AI מקומי
+   NY English Master — שיחה קולית עם AI מקומי
    מדברים באנגלית → Whisper (זיהוי דיבור מקומי) → Ollama (מודל השפה המקומי)
    → הקראה בקול. הכול רץ על המחשב, דרך server.js.
    נפרד מאוצר המילים: נשמר ב-Store.state.convo, משותפים רק XP ורצף הימים.
@@ -843,7 +843,7 @@ function cvBindVocab(box) {
 const Convo = {
   scn(id) { return CV_SCENARIOS.find(s => s.id === id) || CV_SCENARIOS[0]; },
   start(id, level) {
-    if (location.protocol === 'file:') { toast('שיחה קולית עובדת רק כשפותחים דרך הקיצור English Master', 'error', 5000); return; }
+    if (location.protocol === 'file:') { toast('שיחה קולית עובדת רק כשפותחים דרך הקיצור NY English Master', 'error', 5000); return; }
     new ConvoSession(this.scn(id), clamp(+level || Store.state.settings.level || 3, 1, 5)).start();
   },
 };
@@ -857,7 +857,7 @@ Views.convo = {
     const S = Store.state.convo.stats, hist = Store.state.convo.history;
     el.innerHTML = `<div class="view">
       <div class="page-head"><div><h1>🗣️ שיחה</h1><p>שיחה קולית באנגלית עם AI שרץ על המחשב שלך. מדברים, הוא עונה בקול — והתיקונים מופיעים בשקט על המסך.</p></div></div>
-      ${location.protocol === 'file:' ? '<div class="sp-note warn">⚠️ פתחתם את התוכנה כקובץ. שיחה קולית עובדת רק כשפותחים דרך הקיצור <b>English Master</b>.</div>' : ''}
+      ${location.protocol === 'file:' ? '<div class="sp-note warn">⚠️ פתחתם את התוכנה כקובץ. שיחה קולית עובדת רק כשפותחים דרך הקיצור <b>NY English Master</b>.</div>' : ''}
       <div class="card cv-checks" id="cv-checks">
         <div class="cv-check" id="ck-llm"><span class="i">⏳</span><div><b>מודל השפה</b><div class="small muted">בודק…</div></div></div>
         <div class="cv-check" id="ck-stt"><span class="i">⏳</span><div><b>זיהוי דיבור</b><div class="small muted">בודק…</div></div></div>

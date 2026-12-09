@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   English Master — האזנה: ספריית שיחות עם תמלול, תרגום ופירוק מילה-מילה
+   NY English Master — האזנה: ספריית שיחות עם תמלול, תרגום ופירוק מילה-מילה
    השיחות מגיעות מהשרת (library_server.js): שיחות שנכתבו מראש + שיחות ש-Gemini יוצר ברקע.
    ההשמעה היא בקולות של המחשב, דובר-דובר, עם האטה וחזרה על משפט.
    נפרד מאוצר המילים: ההתקדמות נשמרת ב-Store.state.library.
@@ -101,7 +101,7 @@ Views.library = {
       const c = rnd(pool.length ? pool : this.filtered());
       if (c) App.navigate('library', { id: c.id }); else toast('אין שיחות בבחירה הזו');
     };
-    try { await Lib.loadList(true); } catch (e) { $('#lb-list', el).innerHTML = '<div class="sp-note warn">לא הצלחתי לטעון את הספרייה. האזנה עובדת רק כשפותחים דרך הקיצור English Master (והשרת צריך להיות מעודכן — סגרו ופתחו את התוכנה).</div>'; return; }
+    try { await Lib.loadList(true); } catch (e) { $('#lb-list', el).innerHTML = '<div class="sp-note warn">לא הצלחתי לטעון את הספרייה. האזנה עובדת רק כשפותחים דרך הקיצור NY English Master (והשרת צריך להיות מעודכן — סגרו ופתחו את התוכנה).</div>'; return; }
     this.drawList(el);
     this.genPanel(el);
   },

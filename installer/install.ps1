@@ -1,5 +1,5 @@
 ﻿# ============================================================
-#  English Master - התקנה
+#  NY English Master - התקנה
 #  מעתיק את התוכנה, יוצר קיצורי דרך ורושם אותה ב"אפליקציות" של Windows.
 #  ההתקדמות בלימוד שמורה בכרום (לא בתיקייה) ולכן התקנה מחדש לא מוחקת אותה.
 # ============================================================
@@ -7,7 +7,8 @@ param([string]$Dest = '', [switch]$Silent, [switch]$NoShortcuts)
 
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing, System.IO.Compression.FileSystem
-$Title = 'English Master - התקנה'
+$AppName = 'NY English Master'          # השם המוצג. התיקיות הפנימיות נשארות 'English Master' — שם נשמרת ההתקדמות
+$Title = "$AppName - התקנה"
 $here  = Split-Path -Parent $MyInvocation.MyCommand.Path
 $zip   = Join-Path $here 'app.zip'
 if (-not $Dest) { $Dest = Join-Path $env:LOCALAPPDATA 'Programs\English Master' }
@@ -34,7 +35,7 @@ try {
   $ollama = Find-Exe @("$env:LOCALAPPDATA\Programs\Ollama\ollama.exe", "$env:ProgramFiles\Ollama\ollama.exe") 'ollama'
 
   # ---------- אישור ----------
-  $r = Show-Msg ("התוכנה English Master תותקן בתיקייה:`n$Dest`n`n" +
+  $r = Show-Msg ("התוכנה $AppName תותקן בתיקייה:`n$Dest`n`n" +
                  "ייווצר קיצור דרך בשולחן העבודה ובתפריט התחל.`n" +
                  "אם התוכנה כבר מותקנת — היא תתעדכן, וההתקדמות בלימוד תישמר.`n`nלהמשיך?") 'YesNo' 'Question'
   if ($r -ne 'Yes') { exit 0 }
@@ -82,20 +83,24 @@ try {
     } else {
       $l.TargetPath = Join-Path $env:WINDIR 'System32\wscript.exe'
       $l.Arguments  = '"' + (Join-Path $Dest 'English Master.vbs') + '"'
-      $l.Description = 'English Master - לימוד אנגלית'
+      $l.Description = "$AppName - לימוד אנגלית"
     }
     $l.WorkingDirectory = $Dest
     if ($icon) { $l.IconLocation = $icon } elseif (-not $target) { $l.IconLocation = (Join-Path $Dest 'app.ico') + ',0' }
     $l.Save()
   }
-  New-Link (Join-Path $Dest 'English Master.lnk')      # הקיצור שבתוך התיקייה מצביע למקום החדש
+  # השם הקודם של הקיצורים (עד גרסה 1.1) — מוחקים כדי שלא יהיו שניים
+  $old = @((Join-Path $Dest 'English Master.lnk'))
+  if (-not $NoShortcuts) { $old += (Join-Path ([Environment]::GetFolderPath('Desktop')) 'English Master.lnk'), (Join-Path ([Environment]::GetFolderPath('Programs')) 'English Master') }
+  foreach ($o in $old) { if (Test-Path -LiteralPath $o) { Remove-Item -LiteralPath $o -Recurse -Force -ErrorAction SilentlyContinue } }
+  New-Link (Join-Path $Dest "$AppName.lnk")      # הקיצור שבתוך התיקייה מצביע למקום החדש
 
   $guide = Join-Path $Dest 'מדריך.html'
   if (-not $NoShortcuts) {
-    New-Link (Join-Path ([Environment]::GetFolderPath('Desktop')) 'English Master.lnk')
-    $menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'English Master'
+    New-Link (Join-Path ([Environment]::GetFolderPath('Desktop')) "$AppName.lnk")
+    $menu = Join-Path ([Environment]::GetFolderPath('Programs')) $AppName
     New-Item -ItemType Directory -Force -Path $menu | Out-Null
-    New-Link (Join-Path $menu 'English Master.lnk')
+    New-Link (Join-Path $menu "$AppName.lnk")
     New-Link (Join-Path $menu 'מדריך התקנה ושימוש.lnk') $guide
     New-Link (Join-Path $menu 'הורדת מודל לשיחה.lnk') (Join-Path $Dest 'הורדת מודל לשיחה.cmd') "$env:WINDIR\System32\imageres.dll,184"
 
@@ -104,8 +109,8 @@ try {
     New-Item -Force -Path $key | Out-Null
     $kb = [int]((Get-ChildItem -Recurse -File -LiteralPath $Dest | Measure-Object Length -Sum).Sum / 1KB)
     $un = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + (Join-Path $Dest 'uninstall.ps1') + '"'
-    $vals = @{ DisplayName = 'English Master'; DisplayIcon = (Join-Path $Dest 'app.ico'); InstallLocation = $Dest;
-               UninstallString = $un; Publisher = 'English Master'; DisplayVersion = '1.1' }
+    $vals = @{ DisplayName = $AppName; DisplayIcon = (Join-Path $Dest 'app.ico'); InstallLocation = $Dest;
+               UninstallString = $un; Publisher = $AppName; DisplayVersion = '1.2' }
     foreach ($k in $vals.Keys) { Set-ItemProperty -Path $key -Name $k -Value $vals[$k] }
     Set-ItemProperty -Path $key -Name EstimatedSize -Value $kb -Type DWord
     Set-ItemProperty -Path $key -Name NoModify -Value 1 -Type DWord
@@ -119,7 +124,7 @@ try {
   if (-not $browser) { $extra += "`n`nשים לב: לא נמצא Chrome או Edge. מומלץ להתקין Google Chrome." }
   if (-not $ollama)  { $extra += "`n`nכל התוכנה מוכנה לשימוש. רק לשיחה הקולית עם AI צריך הכנה חד-פעמית (התקנת Ollama) — ההוראות במדריך." }
   $r = Show-Msg ("ההתקנה הסתיימה בהצלחה.$extra`n`n" +
-                 "המדריך המלא נמצא בתפריט התחל ← English Master.`n`nלפתוח את התוכנה ואת המדריך עכשיו?") 'YesNo' 'Information'
+                 "המדריך המלא נמצא בתפריט התחל ← $AppName.`n`nלפתוח את התוכנה ואת המדריך עכשיו?") 'YesNo' 'Information'
   if ($r -eq 'Yes' -and -not $Silent) {
     Start-Process -FilePath (Join-Path $env:WINDIR 'System32\wscript.exe') -ArgumentList ('"' + (Join-Path $Dest 'English Master.vbs') + '"') -WorkingDirectory $Dest
     Start-Process -FilePath $guide

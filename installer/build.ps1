@@ -1,4 +1,4 @@
-﻿# Builds the single-file installer:  ..\EnglishMaster-Setup.exe  (in the app folder; not packed into itself, not in git)
+﻿# Builds the single-file installer:  ..\NY-English-Master-Setup.exe  (in the app folder; not packed into itself, not in git)
 # Run:  powershell -ExecutionPolicy Bypass -File build.ps1
 # Packs every file of EnglishMaster (except this "installer" folder) into app.zip,
 # then wraps app.zip + install.cmd + install.ps1 into a self-extracting exe with IExpress (built into Windows).
@@ -7,7 +7,7 @@ Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
 $inst  = $PSScriptRoot
 $app   = Split-Path -Parent $inst
-$out   = Join-Path $app 'EnglishMaster-Setup.exe'
+$out   = Join-Path $app 'NY-English-Master-Setup.exe'
 $stage = Join-Path $env:TEMP ('em-build-' + [guid]::NewGuid().ToString('N').Substring(0, 8))   # ASCII path for IExpress
 New-Item -ItemType Directory -Path $stage | Out-Null
 
@@ -23,7 +23,7 @@ try {
   $skip = @((Join-Path $app 'profile.txt'), (Join-Path $app '.gitignore'), (Join-Path $app '.gitattributes'), $out)
   $files = Get-ChildItem -LiteralPath $app -Recurse -File -Force |
            Where-Object { -not $_.FullName.StartsWith($inst + '\') -and -not $_.FullName.StartsWith((Join-Path $app '.git') + '\') -and
-                          $_.FullName -notin $skip -and $_.FullName -notmatch '\\__pycache__\\' -and $_.Extension -ne '.lnk' }   # .lnk = this computer's shortcut; install.ps1 makes its own
+                          $_.FullName -notin $skip -and $_.FullName -notmatch '\\__pycache__\\' -and $_.Extension -ne '.lnk' -and $_.Name -notlike '*Setup.exe' }   # .lnk = this computer's shortcut; install.ps1 makes its own
   foreach ($f in $files) {
     $rel = $f.FullName.Substring($app.Length + 1).Replace('\', '/')
     # already-compressed files are stored as-is (faster, same size)
@@ -55,7 +55,7 @@ InstallPrompt=
 DisplayLicense=
 FinishMessage=
 TargetName=$exe
-FriendlyName=English Master Setup
+FriendlyName=NY English Master Setup
 AppLaunched=cmd.exe /c install.cmd
 PostInstallCmd=<None>
 AdminQuietInstCmd=

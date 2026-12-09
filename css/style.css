@@ -1,5 +1,5 @@
 /* ============================================================
-   English Master — עיצוב ראשי
+   NY English Master — עיצוב ראשי
    ============================================================ */
 :root {
   --bg: #f2f4f8;
@@ -108,12 +108,11 @@ input, select, textarea { font-family: inherit; font-size: inherit; color: inher
   display: flex; flex-direction: column; padding: 1.2rem .9rem; gap: .3rem;
 }
 .logo { display: flex; align-items: center; gap: .6rem; padding: .3rem .5rem 1.2rem; }
-.logo .mark {
-  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--primary), #a855f7); color: #fff; font-weight: 800; font-size: 1.1rem; font-family: var(--font-en);
-}
-.logo .name { font-weight: 800; font-size: 1.15rem; }
-.logo .sub { font-size: .75rem; color: var(--muted); }
+.logo .mark { width: 42px; height: 42px; flex-shrink: 0; display: block; filter: drop-shadow(0 2px 4px rgba(6,13,36,.35)); }
+.logo .name { font-weight: 800; font-size: 1.02rem; white-space: nowrap; }
+.logo .name .ny { font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif; font-weight: 700; color: #a8781f; letter-spacing: .5px; }
+[data-theme="dark"] .logo .name .ny { color: #e8c56b; }
+.logo .sub { font-size: .7rem; color: var(--muted); white-space: nowrap; }
 .nav-btn {
   display: flex; align-items: center; gap: .7rem; width: 100%; text-align: start;
   padding: .7rem .9rem; border: 0; border-radius: var(--radius-sm); background: transparent; font-weight: 600; color: var(--muted);

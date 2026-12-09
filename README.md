@@ -1,20 +1,20 @@
-# English Master — תוכנה ללימוד אנגלית (9,150+ מילים)
+# NY English Master — תוכנה ללימוד אנגלית (9,150+ מילים)
 
 תוכנה חינמית ללימוד אנגלית לדוברי עברית, ל-Windows. רצה כולה על המחשב — בלי חשבון ובלי שרתים חיצוניים.
 
 ## התקנה (למשתמשים)
 
-1. מורידים את **`EnglishMaster-Setup.exe`** מדף ה-[Releases](../../releases/latest).
+1. מורידים את **`NY-English-Master-Setup.exe`** מדף ה-[Releases](../../releases/latest).
 2. לחיצה כפולה ← **כן**. אם Windows מציג אזהרה כחולה: **מידע נוסף ← הפעל בכל זאת** (התוכנה פשוט לא חתומה דיגיטלית).
-3. פותחים את **English Master** מקיצור הדרך בשולחן העבודה.
+3. פותחים את **NY English Master** מקיצור הדרך בשולחן העבודה.
 
 הכול כלול בקובץ ההתקנה (שרת Node.js, זיהוי דיבור Whisper, מודלים). לא צריך להתקין שום דבר נוסף —
 חוץ מ-**Ollama**, ורק בשביל השיחה הקולית עם AI. ההוראות המלאות: [`מדריך.html`](מדריך.html)
-(מותקן גם בתפריט התחל ← English Master).
+(מותקן גם בתפריט התחל ← NY English Master).
 
 ## הפעלה
 
-**לחיצה כפולה על `English Master`** (הקובץ עם אייקון ה-EM הסגול). זהו — נפתח חלון תוכנה נקי,
+**לחיצה כפולה על `NY English Master`** (הקיצור עם אייקון ה-NY הכחול-זהב). זהו — נפתח חלון תוכנה נקי,
 בלי שורת כתובת ובלי חלון שחור.
 
 מאחורי הקלעים רץ שרת מקומי זעיר — הוא נסגר מעצמו כשסוגרים את חלון התוכנה.
@@ -165,7 +165,7 @@ runtime/                   node.exe + Python נייד עם faster-whisper (נב�
 2. `runtime/node.exe` — מעתיקים את node.exe (גרסה 20 ומעלה).
 3. `runtime/python` — מריצים עם Python 3.12 שמותקן בו faster-whisper:
    `python installer/make_runtime.py runtime/python`
-4. `powershell -ExecutionPolicy Bypass -File installer/build.ps1` ← נוצר `EnglishMaster-Setup.exe` בתיקיית התוכנה (לא נכנס לגיט).
+4. `powershell -ExecutionPolicy Bypass -File installer/build.ps1` ← נוצר `NY-English-Master-Setup.exe` בתיקיית התוכנה (לא נכנס לגיט).
 
 הבנייה משתמשת ב-IExpress שמובנה ב-Windows; ההתקנה עצמה היא `installer/install.ps1`.
 

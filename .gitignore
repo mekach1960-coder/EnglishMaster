@@ -6,7 +6,7 @@ models/whisper-small.en/
 # private to this computer
 profile.txt
 config.json
-English Master.lnk
+*.lnk
 
 # python / tooling noise
 __pycache__/

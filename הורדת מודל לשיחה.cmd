@@ -1,5 +1,5 @@
 @echo off
-rem  English Master - downloads the AI model for the voice conversation (one time, about 2.5GB).
+rem  NY English Master - downloads the AI model for the voice conversation (one time, about 2.5GB).
 rem  Needs Ollama installed first: https://ollama.com/download
 chcp 65001 >nul
 where ollama >nul 2>nul
@@ -25,5 +25,5 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo  Done. Open English Master and go to the conversation tab.
+echo  Done. Open NY English Master and go to the conversation tab.
 pause

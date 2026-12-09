@@ -1,6 +1,6 @@
 'use strict';
 /* ============================================================
-   English Master — מסכים
+   NY English Master — מסכים
    ============================================================ */
 const Views = {};
 
@@ -566,7 +566,7 @@ Views.settings = {
     if (mode === 'none') { cls = 'warn'; lines.push('❌ <b>אין תרגילי דיבור זמינים</b> — אין גישה למיקרופון בדפדפן הזה.'); }
     else if (mode === 'local') lines.push('💻 <b>זיהוי מקומי פעיל</b> — רץ במחשב שלכם, בלי אינטרנט ובלי לשלוח שום דבר החוצה.');
     else lines.push('☁️ <b>זיהוי מקוון (גוגל) פעיל</b> — מדויק יותר, אבל דורש אינטרנט לא מסונן.');
-    if (Speech.insecure()) { cls = 'warn'; lines.push('⚠️ האפליקציה נפתחה כקובץ מקומי, ולכן הדפדפן עלול לחסום את המיקרופון. להפעלה תקינה: הקיצור <b>English Master</b> שבתיקיית התוכנה.'); }
+    if (Speech.insecure()) { cls = 'warn'; lines.push('⚠️ האפליקציה נפתחה כקובץ מקומי, ולכן הדפדפן עלול לחסום את המיקרופון. להפעלה תקינה: הקיצור <b>NY English Master</b> שבתיקיית התוכנה.'); }
     try {
       if (navigator.permissions && navigator.permissions.query) {
         const p = await navigator.permissions.query({ name: 'microphone' });
@@ -691,7 +691,7 @@ Views.placement = {
 Views.onboarding = {
   render(el) {
     el.innerHTML = `<div class="view onboard card pad-lg">
-      <div class="emoji">🎓</div><h1>ברוכים הבאים ל-English Master</h1>
+      <div class="emoji">🎓</div><h1>ברוכים הבאים ל-NY English Master</h1>
       <p>תוכנה ללימוד <b>${Words.all.length.toLocaleString()} מילים באנגלית</b> עם תרגום לעברית, משפטי דוגמה, הקראה, ושיטת חזרה מרווחת שמתזמנת כל מילה בדיוק כשעומדים לשכוח אותה.</p>
       <div class="grid c3 mt" style="text-align:start">
         <div class="card" style="padding:.9rem"><b>📚 למידה</b><div class="small muted">מילים חדשות עם הסבר ותרגול מיידי</div></div>
