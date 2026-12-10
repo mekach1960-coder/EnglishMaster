@@ -82,6 +82,12 @@ function speakBtn(text, { big = false, auto = false } = {}) {
   }, 0);
   return `<button id="${id}" class="speak-btn ${big ? 'big' : ''}" title="הקראה (מקש P)" data-speak="${esc(text)}">🔊</button>`;
 }
+/** כפתורי העברה בין מצבים: הטקסט, ההסבר והמקש */
+const MOVE_UI = {
+  learning: { ico: '📖', btn: 'להחזיר ללמידה', done: 'הועברה ללמידה', key: 'L', tip: 'המילה תחזור למצב "בלמידה" ותופיע בחזרה הקרובה. ההתקדמות לא נמחקת.' },
+  review: { ico: '🔁', btn: 'להעביר לחזרה', done: 'הועברה לחזרה', key: 'R', tip: 'המילה תעבור למצב "בחזרה" ותופיע שוב בעוד שבוע' },
+  known: { ico: '✅', btn: 'להעביר לידועות', done: 'סומנה כידועה', key: 'K', tip: 'המילה תסומן כידועה ולא תופיע יותר בחזרות' },
+};
 function smallSpeak(text) {
   return `<button class="btn icon sm ghost" data-say="${esc(text)}" title="הקראה">🔊</button>`;
 }
@@ -101,7 +107,7 @@ class Session {
    */
   constructor(opts) {
     Object.assign(this, { mode: 'practice', title: '', retry: Store.state.settings.retryWrong }, opts);
-    this.queue = opts.items.slice(); this.i = 0; this.results = []; this.retried = new Set(); this.relearned = new Map();
+    this.queue = opts.items.slice(); this.i = 0; this.results = []; this.retried = new Set(); this.moved = new Map();   // moved: מילים שהועברו ידנית — id → { prev, to }
     this.startTs = Date.now(); this.answered = false; this.wordStats = new Map(); this.done = false;
     this.initialCount = this.queue.length;
     Session.current = this;
@@ -153,7 +159,10 @@ class Session {
     if (correct) XP.add(quality === 1 ? 6 : 10);
     if (this.mode !== 'learn') {
       // learn mode applies SRS at end (per word summary)
+      const mv = this.moved.get(w.id);
+      if (!correct) this.moved.delete(w.id);      // טעו במילה אחרי שהועברה — הטעות קובעת
       if (correct && soft) Prog.soft(w.id);   // טעות קטנה: חוזרת מחר, בלי להיחשב קשה
+      else if (correct && mv && mv.to !== 'learning') { Prog.ensure(w.id).c++; Store.save(); }   // המשתמש כבר קבע את המצב
       else if (correct) {
         const s = Prog.status(w.id);
         if (s === 'new') Prog.rate(w.id, 2);
@@ -204,15 +213,25 @@ class Session {
     Sfx.play('click');
     $('#sx-next').focus();
   }
-  /** "לא בטוח/ה במילה" ← חזרה ל"בלמידה". לחיצה שנייה מבטלת ומחזירה את המצב הקודם */
-  toggleRelearn(w) {
-    const prev = this.relearned.get(w.id);
-    if (prev) { Store.state.progress[w.id] = prev; this.relearned.delete(w.id); Store.save(); }
-    else { this.relearned.set(w.id, { ...Prog.get(w.id) }); Prog.toLearning(w.id); }
+  /** המצב של המילה לפני שהועברה ידנית בסשן הזה (או המצב הנוכחי) */
+  baseStatus(id) { const m = this.moved.get(id); return m ? m.prev.s : Prog.status(id); }
+  /** העברה ידנית של מילה ל-to ("learning" / "review" / "known"). לחיצה שנייה על אותו יעד מבטלת ומחזירה את המצב הקודם */
+  moveWord(w, to) {
+    const m = this.moved.get(w.id);
+    if (m) { Store.state.progress[w.id] = { ...m.prev }; this.moved.delete(w.id); Store.save(); }
+    if (!m || m.to !== to) {
+      const prev = { ...Prog.get(w.id) };
+      if (Prog.move(w.id, to)) this.moved.set(w.id, { prev, to });
+    }
     Sfx.play('click');
-    return !prev;
   }
-  relearnLabel(on) { return on ? '✓ הועברה ללמידה (לחיצה לביטול) <span class="kbd">L</span>' : '📖 לא בטוח/ה במילה — להחזיר ללמידה <span class="kbd">L</span>'; }
+  moveButtons(w, allowed) {
+    const m = this.moved.get(w.id), tos = Prog.MOVES[this.baseStatus(w.id)] || [];
+    return tos.filter(to => allowed.includes(to)).map(to => {
+      const u = MOVE_UI[to], on = !!m && m.to === to;
+      return `<button class="btn sm ${on ? 'moved' : ''}" data-move="${to}" title="${esc(u.tip)}">${on ? `✓ ${u.done} (לחיצה לביטול)` : `${u.ico} ${u.btn}`} <span class="kbd">${u.key}</span></button>`;
+    }).join('');
+  }
   showFeedback(correct, almost, typed, { heard = '', score = null, typoOption = false } = {}) {
     const w = this.current().w;
     const fb = document.createElement('div'); fb.className = 'fb';
@@ -221,12 +240,15 @@ class Session {
     const title = correct
       ? (almost ? (spoken ? '👍 יפה! עוד קצת תרגול והגייה תהיה מושלמת' : '👍 כמעט! שימו לב לאיות') : rnd(['✅ נכון!', '🎉 מצוין!', '👏 יפה מאוד!', '💪 כל הכבוד!', '✨ מדויק!']))
       : (spoken ? '🎤 ננסה שוב בפעם הבאה' : '❌ לא נכון');
+    // אחרי טעות אין טעם להציע "לחזרה" / "לידועות"
+    const moveTo = correct ? ['learning', 'review', 'known'] : ['learning'];
+    const moveHtml = this.moveButtons(w, moveTo);
     fb.innerHTML = `<div class="fb-box ${cls}">
       <div class="t">${title}</div>
       <div class="flex between wrap"><div><span class="ans">${esc(w.word)}</span> <span class="muted small">${POS[w.pos] || ''}</span> — <b>${esc(w.he)}</b></div>${smallSpeak(w.word)}</div>
       ${typed && !correct ? `<div class="small muted">הקלדת: <span class="en">${esc(typed)}</span></div>` : ''}
       ${typoOption ? '<div class="mt"><button class="btn sm" id="sx-typo" title="המילה תחזור לחזרה מחר, ולא תיכנס לרשימת המילים הקשות">✏️ טעות קטנה — לחזור על המילה מחר, לא כמילה קשה <span class="kbd">T</span></button></div>' : ''}
-      ${Prog.canRelearn(w.id) || this.relearned.has(w.id) ? `<div class="mt"><button class="btn sm" id="sx-relearn" title="המילה תחזור למצב &quot;בלמידה&quot; ותופיע בחזרה הקרובה. ההתקדמות לא נמחקת.">${this.relearnLabel(this.relearned.has(w.id))}</button></div>` : ''}
+      ${moveHtml ? `<div class="mt flex wrap" id="sx-move">${moveHtml}</div>` : ''}
       ${spoken ? `<div class="small muted">ציון הגייה: <b>${score}%</b>${heard ? ` · נשמע כמו <span class="en">${esc(heard)}</span>` : ''}</div>` : ''}
       ${w.exEn ? `<div class="ex-line">${highlightWord(w.exEn, w.word)}${Store.state.settings.showExHe && w.exHe ? `<div class="muted small">${esc(w.exHe)}</div>` : ''}</div>` : ''}
     </div>
@@ -234,7 +256,10 @@ class Session {
     this.exEl.appendChild(fb); this._fb = fb;
     fb.querySelectorAll('[data-say]').forEach(b => b.onclick = () => TTS.speak(b.dataset.say));
     const tb = fb.querySelector('#sx-typo'); if (tb) tb.onclick = () => this.toggleTypo();
-    const rb = fb.querySelector('#sx-relearn'); if (rb) rb.onclick = () => { rb.innerHTML = this.relearnLabel(this.toggleRelearn(w)); $('#sx-next').focus(); };
+    const mb = fb.querySelector('#sx-move'); if (mb) mb.onclick = e => {
+      const b = e.target.closest('[data-move]'); if (!b) return;
+      this.moveWord(w, b.dataset.move); mb.innerHTML = this.moveButtons(w, moveTo); $('#sx-next').focus();
+    };
     $('#sx-next').onclick = () => this.next();
     if (!correct && Store.state.settings.autoPlay) TTS.speak(w.word);
     $('#sx-next').focus();
@@ -250,8 +275,9 @@ class Session {
     if (e.key === 'Escape') { e.preventDefault(); this.exit(); return; }
     // T (או א במקלדת עברית) = "זו רק טעות הקלדה"
     if (this.answered && this.pending && /^[tTא]$/.test(e.key)) { e.preventDefault(); this.toggleTypo(); return; }
-    // L (או ך במקלדת עברית) = "לא בטוח/ה במילה — להחזיר ללמידה"
-    if (this.answered && /^[lLך]$/.test(e.key) && !(e.target.matches && e.target.matches('input,textarea'))) { const b = this._fb && this._fb.querySelector('#sx-relearn'); if (b) { e.preventDefault(); b.click(); } return; }
+    // העברת המילה: L (ך) = ללמידה · R (ר) = לחזרה · K (ל) = לידועות
+    const mvTo = /^[lLך]$/.test(e.key) ? 'learning' : /^[rRר]$/.test(e.key) ? 'review' : /^[kKל]$/.test(e.key) ? 'known' : '';
+    if (this.answered && mvTo && this._fb && !(e.target.matches && e.target.matches('input:not([disabled]):not([readonly]),textarea'))) { const b = this._fb.querySelector(`[data-move="${mvTo}"]`); if (b) { e.preventDefault(); b.click(); return; } }
     if (this.answered && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); this.next(); return; }
     if ((e.key === 'p' || e.key === 'P') && !e.target.matches('input,textarea')) { const b = this.exEl.querySelector('[data-speak]'); if (b) b.click(); return; }
     const it = this.current(); const ex = Exercises[it.type];
@@ -271,7 +297,7 @@ class Session {
     // learn mode: apply SRS per word
     if (this.mode === 'learn') {
       for (const [id, st] of this.wordStats) {
-        if (Prog.status(id) === 'known') continue;
+        if (Prog.status(id) === 'known' || this.moved.has(id)) continue;
         if (st.w > 0) Prog.rate(id, 0);
         else if (st.soft) Prog.soft(id);        // הייתה "טעות קטנה" — חוזרת מחר
         else Prog.rate(id, 2);
@@ -303,7 +329,7 @@ class Session {
       <div class="flex wrap" style="justify-content:center;margin-top:1rem">
         <button class="btn primary lg" id="sum-again">${this.mode === 'learn' ? '📚 ללמוד עוד מילים' : this.mode === 'review' ? '🔁 להמשיך לחזור' : '🔄 סבב נוסף'}</button>
         ${this.wordStats.size && [...this.wordStats.values()].some(s => s.w) ? '<button class="btn lg" id="sum-wrong">✏️ לתרגל את הטעויות</button>' : ''}
-        ${[...this.wordStats.keys()].some(id => Prog.canRelearn(id) || this.relearned.has(id)) ? '<button class="btn lg" id="sum-relearn" title="לבחור מילים מהסבב שלא בטוחים בהן ולהחזיר אותן למצב &quot;בלמידה&quot;">📖 להחזיר מילים ללמידה</button>' : ''}
+        ${[...this.wordStats.keys()].some(id => Words.get(id) && Prog.MOVES[Prog.status(id)]) ? '<button class="btn lg" id="sum-move" title="להעביר מילים מהסבב ללמידה, לחזרה או לידועות">🔀 העברת מילים</button>' : ''}
         <button class="btn lg" id="sum-home">🏠 למסך הבית</button>
       </div>
     </div></div>`;
@@ -313,25 +339,25 @@ class Session {
       const ws = [...this.wordStats.entries()].filter(([, s]) => s.w).map(([id]) => Words.get(id)).filter(Boolean);
       Practice.start({ words: ws, type: 'mixed', title: 'תרגול טעויות' });
     };
-    const rl = $('#sum-relearn'); if (rl) rl.onclick = () => this.relearnDialog();
+    const mv = $('#sum-move'); if (mv) mv.onclick = () => this.moveDialog();
   }
-  /** בחירת מילים מהסבב שחוזרות ל"בלמידה" */
-  relearnDialog() {
-    const ids = [...this.wordStats.keys()].filter(id => Words.get(id) && (Prog.canRelearn(id) || this.relearned.has(id)));
-    const m = Modal.open(`<div class="modal-head"><h3 style="margin:0">📖 להחזיר מילים ללמידה</h3><button class="btn icon ghost" id="rl-close">✕</button></div>
-      <p class="muted small">מסמנים מילים שעוד לא בטוחים בהן. הן יחזרו למצב "בלמידה" ויופיעו בחזרה הקרובה. ההתקדמות שלהן לא נמחקת.</p>
-      <div class="radio-list" style="max-height:50vh;overflow:auto">${ids.map(id => { const w = Words.get(id), s = Prog.status(id); return `<label><input type="checkbox" value="${esc(id)}" ${this.relearned.has(id) ? 'checked' : ''}> <b class="en">${esc(w.word)}</b> — ${esc(w.he)} <span class="muted small">(${this.relearned.has(id) ? STATUS[this.relearned.get(id).s].he : STATUS[s].he})</span></label>`; }).join('')}</div>
-      <div class="modal-actions"><button class="btn primary" id="rl-ok">שמירה</button><button class="btn" id="rl-cancel">ביטול</button></div>`);
-    $('#rl-close', m).onclick = $('#rl-cancel', m).onclick = () => Modal.close();
-    $('#rl-ok', m).onclick = () => {
+  /** סיכום הסבב: לכל מילה אפשר לבחור לאן להעביר אותה */
+  moveDialog() {
+    const ids = [...this.wordStats.keys()].filter(id => Words.get(id) && Prog.MOVES[this.baseStatus(id)]);
+    const m = Modal.open(`<div class="modal-head"><h3 style="margin:0">🔀 העברת מילים</h3><button class="btn icon ghost" id="mv-close">✕</button></div>
+      <p class="muted small">בוחרים ליד כל מילה לאן להעביר אותה. <b>בחזרה</b> — תופיע שוב בעוד שבוע. <b>ידוע</b> — לא תופיע יותר בחזרות. <b>בלמידה</b> — תופיע בחזרה הקרובה.</p>
+      <div class="mv-list">${ids.map(id => { const w = Words.get(id), base = this.baseStatus(id), cur = this.moved.has(id) ? this.moved.get(id).to : ''; return `<div class="mv-row"><b class="en">${esc(w.word)}</b><span class="he">${esc(w.he)}</span><select class="input" data-id="${esc(id)}"><option value="">${STATUS[base].he} (בלי שינוי)</option>${Prog.MOVES[base].map(to => `<option value="${to}" ${cur === to ? 'selected' : ''}>← ${STATUS[to].he}</option>`).join('')}</select></div>`; }).join('')}</div>
+      <div class="modal-actions"><button class="btn primary" id="mv-ok">שמירה</button><button class="btn" id="mv-cancel">ביטול</button></div>`);
+    $('#mv-close', m).onclick = $('#mv-cancel', m).onclick = () => Modal.close();
+    $('#mv-ok', m).onclick = () => {
       let n = 0;
-      m.querySelectorAll('input[type=checkbox]').forEach(cb => {
-        const w = Words.get(cb.value); if (!w) return;
-        if (cb.checked !== this.relearned.has(w.id)) this.toggleRelearn(w);
-        if (cb.checked) n++;
+      m.querySelectorAll('select[data-id]').forEach(sel => {
+        const w = Words.get(sel.dataset.id); if (!w) return;
+        const cur = this.moved.has(w.id) ? this.moved.get(w.id).to : '';
+        if (sel.value !== cur) { this.moveWord(w, sel.value || cur); n++; }
       });
-      Modal.close();
-      toast(n ? `${n} מילים הועברו ללמידה ויופיעו בחזרה הקרובה` : 'לא הועברו מילים', 'success');
+      Modal.close(); Achievements.check(); App.renderNav();
+      toast(n ? (n === 1 ? 'מילה אחת עודכנה' : `${n} מילים עודכנו`) : 'לא שונה דבר', 'success');
     };
   }
 }

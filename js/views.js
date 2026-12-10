@@ -34,7 +34,7 @@ function openWord(id) {
     <div class="modal-actions" style="justify-content:flex-start">
       <button class="btn" id="wd-fav">${Prog.isFav(w.id) ? '⭐ במועדפים' : '☆ הוסף למועדפים'}</button>
       ${s === 'new' ? '<button class="btn" id="wd-known">✅ אני מכיר/ה</button>' : '<button class="btn" id="wd-reset">↺ איפוס התקדמות</button>'}
-      ${Prog.canRelearn(w.id) ? '<button class="btn" id="wd-relearn" title="המילה תחזור למצב &quot;בלמידה&quot; ותופיע בחזרה הקרובה. ההתקדמות לא נמחקת.">📖 להחזיר ללמידה</button>' : ''}
+      ${(Prog.MOVES[s] || []).map(to => `<button class="btn" data-move="${to}" title="${esc(MOVE_UI[to].tip)}">${MOVE_UI[to].ico} ${MOVE_UI[to].btn}</button>`).join('')}
       ${s !== 'new' && s !== 'known' ? '<button class="btn" id="wd-now">⏱ לחזרה עכשיו</button>' : ''}
       ${w.custom ? '<button class="btn" id="wd-edit">✏️ עריכה</button><button class="btn danger" id="wd-del">🗑 מחיקה</button>' : ''}
     </div></div>`);
@@ -44,7 +44,7 @@ function openWord(id) {
   $('#wd-fav', m).onclick = () => { const f = Prog.toggleFav(w.id); $('#wd-fav', m).textContent = f ? '⭐ במועדפים' : '☆ הוסף למועדפים'; App.refreshIfDict(); };
   const k = $('#wd-known', m); if (k) k.onclick = () => { Prog.markKnown(w.id); Achievements.check(); toast('סומנה כידועה', 'success'); Modal.close(); App.refresh(); };
   const r = $('#wd-reset', m); if (r) r.onclick = async () => { if (await Modal.confirm('איפוס מילה', 'ההתקדמות של המילה תימחק והיא תחזור למצב "חדש".', { danger: true, okText: 'איפוס' })) { Prog.reset(w.id); App.refresh(); } };
-  const rl = $('#wd-relearn', m); if (rl) rl.onclick = () => { Prog.toLearning(w.id); toast('המילה הועברה ללמידה ותופיע בחזרה הקרובה', 'success'); Modal.close(); App.refresh(); };
+  $$('[data-move]', m).forEach(b => b.onclick = () => { const to = b.dataset.move; Prog.move(w.id, to); Achievements.check(); toast(`המילה ${MOVE_UI[to].done}`, 'success'); Modal.close(); App.refresh(); });
   const n = $('#wd-now', m); if (n) n.onclick = () => { Prog.ensure(w.id).due = Date.now(); Store.save(); toast('המילה תופיע בחזרה הבאה'); Modal.close(); App.refresh(); };
   const e = $('#wd-edit', m); if (e) e.onclick = () => customWordForm(w);
   const d = $('#wd-del', m); if (d) d.onclick = async () => { if (await Modal.confirm('מחיקת מילה', `למחוק את "${esc(w.word)}" מהמילון האישי?`, { danger: true, okText: 'מחיקה' })) { Words.deleteCustom(w.id); App.refresh(); } };
@@ -189,7 +189,7 @@ Views.review = {
     const soon = Words.all.filter(w => { const p = Prog.get(w.id); return p && p.s !== 'new' && p.s !== 'known' && p.due > now && p.due < now + DAY; }).length;
     const tomorrow = Words.all.filter(w => { const p = Prog.get(w.id); return p && p.s !== 'new' && p.s !== 'known' && p.due >= now + DAY && p.due < now + 2 * DAY; }).length;
     el.innerHTML = `<div class="view">
-      <div class="page-head"><div><h1>🔁 חזרה מרווחת</h1><p>המערכת מתזמנת כל מילה בדיוק כשאתם עומדים לשכוח אותה.</p></div></div>
+      <div class="page-head"><div><h1>🔁 חזרה מרווחת</h1><p>המערכת מתזמנת כל מילה בדיוק כשאתם עומדים לשכוח אותה.</p></div>${c.learned ? '<button class="btn" id="rv-move" title="להעביר מילים מלמידה לחזרה או לידועות">🔀 העברת מילים</button>' : ''}</div>
       <div class="grid c3">
         <div class="card stat-card"><div class="ico-box">⏰</div><div class="stat"><div class="v">${due.length}</div><div class="l">ממתינות עכשיו</div></div></div>
         <div class="card stat-card"><div class="ico-box">🕐</div><div class="stat"><div class="v">${soon}</div><div class="l">ב-24 השעות הקרובות</div></div></div>
@@ -215,6 +215,7 @@ Views.review = {
     const f = $('#rv-front'); if (f) f.onchange = e => { st.reviewFront = e.target.value; Store.save(); };
     const l = $('#rv-limit'); if (l) l.onchange = e => { st.dailyReview = +e.target.value; Store.save(); this.render(el); };
     const b = $('#rv-start'); if (b) b.onclick = () => Review.start();
+    const mv = $('#rv-move'); if (mv) mv.onclick = () => Views.dictionary.startMove();
   },
 };
 
@@ -283,7 +284,33 @@ Views.practice = {
 
 /* ================= DICTIONARY ================= */
 Views.dictionary = {
-  state: { q: '', level: 0, cat: '', pos: '', status: '', sort: 'level', shown: 100 },
+  /* sel: מילים מסומנות במצב "העברת מילים" (null = לא במצב הזה) · undo: ההעברה האחרונה, לביטול */
+  state: { q: '', level: 0, cat: '', pos: '', status: '', sort: 'level', shown: 100, sel: null, undo: null },
+  /** כניסה למצב "העברת מילים". ברירת המחדל: המילים שבלמידה */
+  startMove() { Object.assign(this.state, { q: '', level: 0, cat: '', pos: '', status: 'learning', shown: 100, sel: new Set(), undo: null }); App.navigate('dictionary'); },
+  moveSelected(to) {
+    const s = this.state, ids = [...s.sel].filter(id => Words.get(id) && Prog.canMove(id, to));
+    if (!ids.length) { toast('אין בין המסומנות מילים שאפשר להעביר לשם'); return; }
+    s.undo = [];
+    ids.forEach((id, i) => {
+      const prev = { ...Prog.get(id) };
+      // הרבה מילים ביחד: מפזרים את החזרה על פני שבועיים, שלא יפלו כולן באותו יום
+      Prog.move(id, to, ids.length > 15 ? 7 + i % 14 : 7);
+      s.undo.push({ id, prev, last: Prog.get(id).last });
+    });
+    s.sel = new Set(); Achievements.check(); App.renderNav();
+    const where = { learning: 'ללמידה', review: 'לחזרה', known: 'לידועות' }[to];
+    s.undoText = ids.length === 1 ? `מילה אחת הועברה ${where}` : `${ids.length} מילים הועברו ${where}`;
+    toast(s.undoText, 'success');
+  },
+  undoMove() {
+    let n = 0;
+    for (const u of this.state.undo || []) {
+      const p = Prog.get(u.id);
+      if (p && p.last === u.last) { Store.state.progress[u.id] = { ...u.prev, fav: p.fav, note: p.note }; n++; }
+    }
+    this.state.undo = null; Store.save(); App.renderNav(); toast(n === 1 ? 'המילה הוחזרה למצב הקודם' : `${n} מילים הוחזרו למצב הקודם`);
+  },
   render(el) {
     const s = this.state;
     let list = Words.filter({ q: s.q, level: s.level, cat: s.cat, pos: s.pos, status: s.status, fav: s.status === 'fav' });
@@ -293,9 +320,10 @@ Views.dictionary = {
       else if (s.sort === 'due') list = list.slice().sort((a, b) => ((Prog.get(a.id) || {}).due || 9e15) - ((Prog.get(b.id) || {}).due || 9e15));
     }
     const c = Prog.counts();
+    const pickable = s.sel ? list.filter(w => Prog.status(w.id) !== 'new') : [];
     el.innerHTML = `<div class="view">
       <div class="page-head"><div><h1>📕 המילון</h1><p>${Words.all.length.toLocaleString()} מילים · ${c.learned} נלמדו · ${c.fav} מועדפים</p></div>
-        <div class="flex"><button class="btn" id="dc-add">➕ מילה משלי</button><button class="btn ghost" id="dc-export" title="ייצוא רשימת המילים לקובץ CSV">⬇ CSV</button></div></div>
+        <div class="flex wrap">${c.learned ? `<button class="btn ${s.sel ? 'primary' : ''}" id="dc-move" title="להעביר מילים מלמידה לחזרה או לידועות">${s.sel ? '✕ סיום העברה' : '🔀 העברת מילים'}</button>` : ''}<button class="btn" id="dc-add">➕ מילה משלי</button><button class="btn ghost" id="dc-export" title="ייצוא רשימת המילים לקובץ CSV">⬇ CSV</button></div></div>
       <div class="filters">
         <input class="input search" id="dc-q" placeholder="🔍 חיפוש באנגלית או בעברית..." value="${esc(s.q)}">
         <select class="input" id="dc-level"><option value="0">כל הרמות</option>${[1, 2, 3, 4, 5].map(l => `<option value="${l}" ${s.level === l ? 'selected' : ''}>${LEVELS[l].code} ${LEVELS[l].name}</option>`).join('')}</select>
@@ -306,6 +334,15 @@ Views.dictionary = {
       <div class="flex between wrap mb"><span class="muted small">${list.length.toLocaleString()} תוצאות</span>
         <div class="chips">${Object.entries(POS).slice(0, 5).map(([k, v]) => `<button class="chip ${s.pos === k ? 'active' : ''}" data-pos="${s.pos === k ? '' : k}">${v}</button>`).join('')}</div>
         ${list.length >= 4 ? `<button class="btn sm" id="dc-practice">✏️ תרגול התוצאות</button>` : ''}</div>
+      ${s.sel ? `<div class="card mv-bar">
+        <div class="flex wrap between"><div class="flex wrap"><b id="mv-count"></b>
+          <button class="btn sm" id="mv-all" ${pickable.length ? '' : 'disabled'}>☑ סימון כל התוצאות (${pickable.length.toLocaleString()})</button><button class="btn sm ghost" id="mv-none">ניקוי</button></div>
+          <div class="flex wrap"><span class="muted small">להעביר:</span>
+          <button class="btn sm" data-mv="review" title="${esc(MOVE_UI.review.tip)}">🔁 לחזרה</button>
+          <button class="btn sm" data-mv="known" title="${esc(MOVE_UI.known.tip)}">✅ לידועות</button>
+          <button class="btn sm" data-mv="learning" title="${esc(MOVE_UI.learning.tip)}">📖 ללמידה</button></div></div>
+        ${s.undo ? `<div class="flex small mv-undo"><span>✓ ${s.undoText}</span><button class="btn sm" id="mv-undo">↩ ביטול ההעברה</button></div>` : `<div class="muted small mv-undo">מסמנים מילים ובוחרים לאן להעביר. <b>לחזרה</b> — יופיעו שוב בעוד שבוע. <b>לידועות</b> — לא יופיעו יותר בחזרות.</div>`}
+      </div>` : ''}
       <div class="card" style="padding:.4rem .8rem"><div class="list" id="dc-list"></div>
         ${list.length > s.shown ? `<div class="center mt mb"><button class="btn" id="dc-more">הצג עוד (${list.length - s.shown} נוספות)</button></div>` : ''}
         ${!list.length ? '<div class="empty"><div class="ico">🔎</div>לא נמצאו מילים</div>' : ''}
@@ -324,16 +361,32 @@ Views.dictionary = {
       const csv = '﻿word,pos,hebrew,example,example_he,level,category,status\n' + list.map(w => [w.word, POS[w.pos], w.he, w.exEn, w.exHe, LEVELS[w.level].code, CATS[w.cat], STATUS[Prog.status(w.id)].he].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
       downloadFile(`english-master-words-${dayKey()}.csv`, csv, 'text/csv;charset=utf-8');
     };
+    const mvb = $('#dc-move'); if (mvb) mvb.onclick = () => { if (s.sel) { s.sel = s.undo = null; this.render(el); } else if (s.status === '' || s.status === 'new') { s.sel = new Set(); s.status = 'learning'; s.shown = 100; this.render(el); } else { s.sel = new Set(); this.render(el); } };
+    if (s.sel) {
+      const sync = () => {
+        const n = s.sel.size; $('#mv-count').textContent = n === 0 ? 'לא סומנו מילים' : n === 1 ? 'מילה אחת מסומנת' : `${n.toLocaleString()} מילים מסומנות`;
+        $$('[data-mv]', el).forEach(b => { const k = [...s.sel].some(id => Prog.canMove(id, b.dataset.mv)); b.disabled = !k; b.classList.toggle('primary', k); });
+        $('#mv-none').disabled = !n;
+      };
+      sync();
+      $('#dc-list').onchange = e => { const id = e.target.dataset.pick; if (!id) return; if (e.target.checked) s.sel.add(id); else s.sel.delete(id); sync(); };
+      $('#mv-all').onclick = () => { pickable.forEach(w => s.sel.add(w.id)); this.render(el); };
+      $('#mv-none').onclick = () => { s.sel.clear(); this.render(el); };
+      $$('[data-mv]', el).forEach(b => b.onclick = () => { const y = window.scrollY; this.moveSelected(b.dataset.mv); this.render(el); window.scrollTo(0, y); });
+      const un = $('#mv-undo'); if (un) un.onclick = () => { this.undoMove(); this.render(el); };
+    }
     const pr = $('#dc-practice'); if (pr) pr.onclick = () => Practice.start({ words: list, type: 'mixed', count: Store.state.settings.practiceCount, title: 'תרגול מהמילון' });
   },
   row(w) {
     const s = Prog.status(w.id);
-    return `<div class="row" data-open="${w.id}">
+    const sel = this.state.sel, tag = sel ? 'label' : 'div';
+    return `<${tag} class="row" ${sel ? '' : `data-open="${w.id}"`}>
+      ${sel ? `<input type="checkbox" class="mv-pick" data-pick="${esc(w.id)}" ${sel.has(w.id) ? 'checked' : ''} ${s === 'new' ? 'disabled title="המילה עוד לא נלמדה"' : ''}>` : ''}
       <span class="dot" style="background:${STATUS[s].color}" title="${STATUS[s].he}"></span>
       <span class="w">${esc(w.word)}</span>
       <span class="he">${esc(w.he)}</span>
-      <span class="meta">${Prog.isFav(w.id) ? '<span class="fav-star">⭐</span>' : ''}${Prog.isDifficult(w.id) ? '<span class="badge danger">קשה</span>' : ''}<span class="badge">${POS[w.pos]}</span>${lvlBadge(w.level)}${smallSpeak(w.word)}</span>
-    </div>`;
+      <span class="meta">${Prog.isFav(w.id) ? '<span class="fav-star">⭐</span>' : ''}${Prog.isDifficult(w.id) ? '<span class="badge danger">קשה</span>' : ''}<span class="badge">${POS[w.pos]}</span>${sel ? `<span class="badge" style="background:${STATUS[s].color}20;color:${STATUS[s].color}">${STATUS[s].he}</span>` : ''}${lvlBadge(w.level)}${smallSpeak(w.word)}</span>
+    </${tag}>`;
   },
 };
 
@@ -474,7 +527,7 @@ Views.settings = {
           <div class="divider"></div>
           <div class="flex wrap"><button class="btn" id="s-resetprog">↺ איפוס התקדמות בלבד</button><button class="btn danger" id="s-reset">🗑 מחיקת הנתונים של הפרופיל</button></div>
           <div class="divider"></div>
-          <div class="small muted">גרסה 2.9 · ${Words.all.length.toLocaleString()} מילים במאגר · ${Store.state.custom.length} מילים אישיות<br>קיצורי מקלדת: <span class="kbd">1-4</span> בחירה/דירוג · <span class="kbd">Enter</span> בדיקה/המשך · <span class="kbd">Space</span> הפיכת כרטיס · <span class="kbd">P</span> הקראה · <span class="kbd">Esc</span> יציאה</div>
+          <div class="small muted">גרסה 1.3 · ${Words.all.length.toLocaleString()} מילים במאגר · ${Store.state.custom.length} מילים אישיות<br>קיצורי מקלדת: <span class="kbd">1-4</span> בחירה/דירוג · <span class="kbd">Enter</span> בדיקה/המשך · <span class="kbd">Space</span> הפיכת כרטיס · <span class="kbd">P</span> הקראה · <span class="kbd">Esc</span> יציאה</div>
         </div>
       </div>
     </div>`;

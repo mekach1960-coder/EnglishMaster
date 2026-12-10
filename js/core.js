@@ -509,6 +509,21 @@ const Prog = {
     p.s = 'learning'; p.iv = 0; p.reps = 0; p.ef = Math.max(1.3, p.ef - 0.15); p.due = Date.now(); p.last = Date.now();
     Store.save();
   },
+  /** העברה ידנית של מילה בין מצבים. אילו יעדים אפשריים מכל מצב: */
+  MOVES: { learning: ['review', 'known'], review: ['learning', 'known'], mastered: ['learning', 'known'], known: ['learning', 'review'] },
+  canMove(id, to) { return (this.MOVES[this.status(id)] || []).includes(to); },
+  /** "בחזרה": המילה יוצאת מהלמידה וחוזרת בעוד שבוע (days), ומשם המרווחים ממשיכים לגדול כרגיל */
+  toReview(id, days = 7) {
+    const p = this.get(id); if (!p || p.s === 'new') return;
+    p.s = 'review'; p.iv = days; p.reps = 3; p.last = Date.now();
+    const d = new Date(Date.now() + days * DAY); d.setHours(4, 0, 0, 0); p.due = d.getTime();
+    Store.save();
+  },
+  move(id, to, days) {
+    if (!this.canMove(id, to)) return false;
+    if (to === 'known') this.markKnown(id); else if (to === 'review') this.toReview(id, days); else this.toLearning(id);
+    return true;
+  },
   reset(id) { const p = this.get(id); if (!p) return; const keep = { fav: p.fav, note: p.note }; delete Store.state.progress[id]; Object.assign(this.ensure(id), keep); Store.save(); },
   toggleFav(id) { const p = this.ensure(id); p.fav = !p.fav; Store.save(); return p.fav; },
   /* --- הגייה: pn = מס' אמירות, pa = ממוצע ציון, pb = הציון הטוב ביותר --- */

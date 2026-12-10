@@ -110,7 +110,7 @@ try {
     $kb = [int]((Get-ChildItem -Recurse -File -LiteralPath $Dest | Measure-Object Length -Sum).Sum / 1KB)
     $un = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File "' + (Join-Path $Dest 'uninstall.ps1') + '"'
     $vals = @{ DisplayName = $AppName; DisplayIcon = (Join-Path $Dest 'app.ico'); InstallLocation = $Dest;
-               UninstallString = $un; Publisher = $AppName; DisplayVersion = '1.2' }
+               UninstallString = $un; Publisher = $AppName; DisplayVersion = '1.3' }
     foreach ($k in $vals.Keys) { Set-ItemProperty -Path $key -Name $k -Value $vals[$k] }
     Set-ItemProperty -Path $key -Name EstimatedSize -Value $kb -Type DWord
     Set-ItemProperty -Path $key -Name NoModify -Value 1 -Type DWord
